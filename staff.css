@@ -1,11 +1,4 @@
-/*==================================================
-            ELORA STAFF PAGE
-            PART 1
-==================================================*/
 
-/*==============================
-        GOOGLE FONT RESET
-==============================*/
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
@@ -4401,6 +4394,23 @@ display:none;
   }
 }
 
+/* REMOVE RAINBOW FROM BIRUK'S PHOTO ONLY */
+
+.king-card .king-portrait {
+    background: #00f5ff !important;
+    animation: none !important;
+
+    box-shadow:
+        0 0 0 4px rgba(0, 245, 255, 0.12),
+        0 0 22px rgba(0, 245, 255, 0.25) !important;
+}
+
+.king-card .king-portrait img {
+    border-color: #100a2b !important;
+    filter: none !important;
+    animation: none !important;
+    transform: none;
+}
 /* ==================================================
    ELORA TECH — BIRUK AYELE
    RAINBOW NEON FOUNDER EDITION 🌈
@@ -4921,21 +4931,209 @@ display:none;
   }
 }
 
-/* REMOVE RAINBOW FROM BIRUK'S PHOTO ONLY */
+/* ==========================================
+   ELORA ELITE MEMBER CARDS
+========================================== */
 
-.king-card .king-portrait {
-    background: #00f5ff !important;
-    animation: none !important;
-
-    box-shadow:
-        0 0 0 4px rgba(0, 245, 255, 0.12),
-        0 0 22px rgba(0, 245, 255, 0.25) !important;
+.elite-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:34px;
+  margin-top:40px;
+  perspective:1400px;
 }
 
-.king-card .king-portrait img {
-    border-color: #100a2b !important;
-    filter: none !important;
-    animation: none !important;
-    transform: none;
+.elite-card{
+  --mx:50%; --my:0%;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:34px 26px 26px;
+  border-radius:28px;
+  background:
+    radial-gradient(420px circle at var(--mx) var(--my),
+      color-mix(in srgb,var(--a) 22%,transparent), transparent 55%),
+    linear-gradient(160deg,#0d1634 0%,#060c20 60%,#030614 100%);
+  border:1px solid color-mix(in srgb,var(--a) 30%,transparent);
+  box-shadow:0 22px 55px rgba(0,0,0,.45),
+             inset 0 1px 0 rgba(255,255,255,.08);
+  transform-style:preserve-3d;
+  transition:transform .25s ease, box-shadow .4s ease, border-color .4s ease;
+  will-change:transform;
 }
 
+/* animated gradient edge */
+.elite-card::before{
+  content:"";
+  position:absolute; inset:0;
+  padding:1.5px;
+  border-radius:inherit;
+  background:linear-gradient(135deg,transparent 15%,var(--a),transparent 45%,var(--b),transparent 85%);
+  background-size:260% 260%;
+  animation:eliteEdge 6s linear infinite;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+          mask-composite:exclude;
+  opacity:.8;
+  pointer-events:none;
+  z-index:-1;
+}
+
+/* subtle scanline texture */
+.elite-card::after{
+  content:"";
+  position:absolute; inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px);
+  pointer-events:none;
+  z-index:-1;
+}
+
+.elite-card:hover{
+  border-color:var(--a);
+  box-shadow:0 35px 80px rgba(0,0,0,.55),
+             0 0 40px color-mix(in srgb,var(--a) 28%,transparent);
+}
+
+/* big faded index number */
+.elite-index{
+  position:absolute;
+  top:14px; right:20px;
+  font-size:3.2rem;
+  font-weight:800;
+  line-height:1;
+  color:transparent;
+  -webkit-text-stroke:1px color-mix(in srgb,var(--a) 40%,transparent);
+  opacity:.55;
+}
+
+/* photo */
+.elite-photo{
+  position:relative;
+  width:158px; height:158px;
+  margin:10px 0 24px;
+  border-radius:50%;
+  padding:5px;
+  background:conic-gradient(from 0deg,var(--a),transparent 30%,var(--b),transparent 65%,var(--a));
+  animation:eliteSpin 8s linear infinite;
+  box-shadow:0 0 35px color-mix(in srgb,var(--a) 35%,transparent);
+}
+
+.elite-photo img{
+  width:100%; height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  border:4px solid #060c20;
+  background:#060c20;
+  animation:eliteSpin 8s linear infinite reverse; /* keeps photo upright */
+  transition:transform .4s ease;
+}
+
+.elite-ring{
+  position:absolute; inset:-14px;
+  border:1px dashed color-mix(in srgb,var(--a) 60%,transparent);
+  border-radius:50%;
+  animation:eliteSpin 22s linear infinite reverse;
+  pointer-events:none;
+}
+
+.elite-card:hover .elite-photo img{ transform:scale(1.06); }
+
+/* text */
+.elite-card .elite-name{
+  margin:0 0 12px;
+  font-size:1.55rem;
+  font-weight:800;
+  letter-spacing:-.03em;
+  background:linear-gradient(100deg,#fff 20%,var(--a) 60%,var(--b));
+  -webkit-background-clip:text;
+          background-clip:text;
+  color:transparent;
+}
+
+.elite-card .elite-role{
+  display:inline-block;
+  margin:0 0 16px;
+  padding:8px 16px;
+  border-radius:999px;
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--a);
+  background:color-mix(in srgb,var(--a) 10%,transparent);
+  border:1px solid color-mix(in srgb,var(--a) 40%,transparent);
+}
+
+.elite-card .elite-bio{
+  margin:0;
+  max-width:340px;
+  color:#b6c3dd;
+  font-size:.92rem;
+  line-height:1.8;
+}
+
+.elite-tags{
+  display:flex; flex-wrap:wrap; justify-content:center;
+  gap:8px;
+  margin-top:20px;
+}
+
+.elite-tags span{
+  padding:7px 11px;
+  border-radius:9px;
+  font-size:.64rem;
+  font-weight:800;
+  letter-spacing:.07em;
+  color:#e6efff;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.1);
+  transition:.25s;
+}
+
+.elite-tags span:hover{
+  color:var(--a);
+  border-color:var(--a);
+  transform:translateY(-3px);
+  box-shadow:0 6px 18px color-mix(in srgb,var(--a) 25%,transparent);
+}
+
+.elite-foot{
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  width:100%;
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.08);
+  font-size:.64rem;
+  font-weight:800;
+  letter-spacing:.15em;
+  color:#8fa3c4;
+}
+
+.elite-dot{
+  width:8px; height:8px;
+  border-radius:50%;
+  background:var(--a);
+  box-shadow:0 0 12px var(--a);
+  animation:elitePulse 2s ease-in-out infinite;
+}
+
+@keyframes eliteEdge{ 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes eliteSpin{ to{ transform:rotate(360deg) } }
+@keyframes elitePulse{ 50%{ opacity:.35 } }
+
+@media (max-width:600px){
+  .elite-card{ padding:28px 18px 22px; border-radius:22px; }
+  .elite-photo{ width:136px; height:136px; }
+  .elite-card .elite-name{ font-size:1.35rem; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .elite-card, .elite-card *, .elite-card::before{
+    animation:none !important;
+    transition:none !important;
+  }
+}
