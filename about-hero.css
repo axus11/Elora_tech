@@ -2426,3 +2426,1110 @@ footer > p:last-child {
     }
 
 }
+/* =====================================================
+   ELORA AI CHATBOT
+===================================================== */
+
+.elora-ai-widget {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    z-index: 99999;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* =====================================================
+   FLOATING AI BUTTON
+===================================================== */
+
+.elora-ai-button {
+    position: relative;
+
+    width: 68px;
+    height: 68px;
+
+    border: 1px solid rgba(255,255,255,.2);
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    color: white;
+
+    font-size: 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00c6ff,
+            #0072ff
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,198,255,.5),
+        0 10px 40px rgba(0,0,0,.5);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+
+.elora-ai-button:hover {
+
+    transform:
+        translateY(-5px)
+        scale(1.05);
+
+    box-shadow:
+        0 0 45px rgba(0,198,255,.8),
+        0 15px 50px rgba(0,0,0,.6);
+
+}
+
+
+.elora-ai-button i {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* PULSE */
+
+.ai-pulse {
+
+    position: absolute;
+
+    inset: -5px;
+
+    border-radius: 50%;
+
+    border:
+        2px solid rgba(0,198,255,.5);
+
+    animation:
+        aiPulse 2s infinite;
+}
+
+
+@keyframes aiPulse {
+
+    0% {
+        transform: scale(.9);
+        opacity: 1;
+    }
+
+    70% {
+        transform: scale(1.35);
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+
+/* =====================================================
+   CHAT WINDOW
+===================================================== */
+
+.elora-ai-chat {
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 85px;
+
+    width: 390px;
+
+    height: 580px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background:
+        rgba(2,6,23,.94);
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    border-radius: 28px;
+
+    backdrop-filter:
+        blur(30px);
+
+    -webkit-backdrop-filter:
+        blur(30px);
+
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.7),
+        0 0 60px rgba(0,198,255,.12);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform:
+        translateY(20px)
+        scale(.95);
+
+    transform-origin:
+        bottom right;
+
+    pointer-events: none;
+
+    transition:
+        opacity .3s ease,
+        transform .3s ease,
+        visibility .3s ease;
+}
+
+
+.elora-ai-chat.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    pointer-events: auto;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.elora-ai-header {
+
+    min-height: 78px;
+
+    padding: 15px 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,198,255,.15),
+            rgba(0,114,255,.08)
+        );
+
+    border-bottom:
+        1px solid rgba(255,255,255,.08);
+}
+
+
+.elora-ai-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.elora-ai-avatar {
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    color: #00111f;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00c6ff,
+            #38bdf8
+        );
+
+    box-shadow:
+        0 0 25px rgba(0,198,255,.35);
+}
+
+
+.elora-ai-brand h3 {
+
+    margin: 0;
+
+    font-size: 15px;
+
+    letter-spacing: 1px;
+}
+
+
+.elora-ai-brand span {
+
+    font-size: 11px;
+
+    color: #94a3b8;
+}
+
+
+.online-dot {
+
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 5px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow:
+        0 0 10px #22c55e;
+}
+
+
+.elora-ai-close {
+
+    width: 38px;
+    height: 38px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    color: #cbd5e1;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    transition: .25s;
+}
+
+
+.elora-ai-close:hover {
+
+    background:
+        rgba(255,255,255,.12);
+
+    color: white;
+
+    transform:
+        rotate(90deg);
+}
+
+
+/* =====================================================
+   MESSAGES
+===================================================== */
+
+.elora-ai-messages {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+    padding: 22px 18px;
+
+    scroll-behavior: smooth;
+}
+
+
+.elora-ai-messages::-webkit-scrollbar {
+
+    width: 5px;
+}
+
+
+.elora-ai-messages::-webkit-scrollbar-thumb {
+
+    background:
+        rgba(0,198,255,.35);
+
+    border-radius: 20px;
+}
+
+
+/* =====================================================
+   AI MESSAGE
+===================================================== */
+
+.ai-message {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+    animation:
+        messageIn .3s ease;
+}
+
+
+@keyframes messageIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+.message-avatar {
+
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    color: #00111f;
+
+    font-size: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00c6ff,
+            #0072ff
+        );
+}
+
+
+.message-content {
+
+    max-width: 82%;
+
+    padding: 13px 15px;
+
+    border-radius:
+        5px 18px 18px 18px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    border:
+        1px solid rgba(255,255,255,.08);
+}
+
+
+.message-content p {
+
+    margin: 0 0 7px;
+
+    color: #dbeafe;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+.message-content p:last-of-type {
+
+    margin-bottom: 0;
+}
+
+
+.message-time {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: #64748b;
+
+    font-size: 9px;
+}
+
+
+/* =====================================================
+   USER MESSAGE
+===================================================== */
+
+.user-message {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-bottom: 18px;
+
+    animation:
+        messageIn .3s ease;
+}
+
+
+.user-message .message-content {
+
+    border-radius:
+        18px 5px 18px 18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00c6ff,
+            #0072ff
+        );
+
+    border: none;
+}
+
+
+.user-message .message-content p {
+
+    color: white;
+
+}
+
+
+/* =====================================================
+   QUICK ACTIONS
+===================================================== */
+
+.ai-quick-actions {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin:
+        5px 0 20px 40px;
+}
+
+
+.ai-quick-actions button {
+
+    padding: 8px 11px;
+
+    border-radius: 20px;
+
+    border:
+        1px solid rgba(0,198,255,.25);
+
+    color: #7dd3fc;
+
+    background:
+        rgba(0,198,255,.06);
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+
+.ai-quick-actions button:hover {
+
+    background:
+        rgba(0,198,255,.15);
+
+    border-color:
+        #00c6ff;
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* =====================================================
+   TYPING INDICATOR
+===================================================== */
+
+.elora-ai-typing {
+
+    display: none;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding:
+        0 18px 10px;
+}
+
+
+.elora-ai-typing.active {
+
+    display: flex;
+}
+
+
+.typing-avatar {
+
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 9px;
+
+    color: #00111f;
+
+    font-size: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00c6ff,
+            #0072ff
+        );
+}
+
+
+.typing-dots {
+
+    display: flex;
+
+    gap: 4px;
+
+    padding:
+        10px 14px;
+
+    border-radius: 15px;
+
+    background:
+        rgba(255,255,255,.06);
+}
+
+
+.typing-dots span {
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #00c6ff;
+
+    animation:
+        typing 1.2s infinite;
+}
+
+
+.typing-dots span:nth-child(2) {
+    animation-delay: .15s;
+}
+
+
+.typing-dots span:nth-child(3) {
+    animation-delay: .3s;
+}
+
+
+@keyframes typing {
+
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: .4;
+    }
+
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+
+}
+
+
+/* =====================================================
+   INPUT
+===================================================== */
+
+.elora-ai-input-area {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 12px 15px;
+
+    border-top:
+        1px solid rgba(255,255,255,.08);
+
+    background:
+        rgba(0,0,0,.15);
+}
+
+
+#elora-ai-input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    height: 45px;
+
+    padding:
+        0 15px;
+
+    border:
+        1px solid rgba(255,255,255,.1);
+
+    border-radius: 14px;
+
+    outline: none;
+
+    color: white;
+
+    background:
+        rgba(255,255,255,.06);
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    transition: .25s;
+}
+
+
+#elora-ai-input:focus {
+
+    border-color:
+        rgba(0,198,255,.6);
+
+    box-shadow:
+        0 0 20px rgba(0,198,255,.08);
+}
+
+
+#elora-ai-input::placeholder {
+
+    color: #64748b;
+}
+
+
+#elora-ai-send {
+
+    width: 45px;
+    height: 45px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    border-radius: 14px;
+
+    color: #00111f;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00c6ff,
+            #0072ff
+        );
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+
+#elora-ai-send:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 0 25px rgba(0,198,255,.5);
+}
+
+
+#elora-ai-send:disabled {
+
+    opacity: .5;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.elora-ai-footer {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding:
+        7px 15px 10px;
+
+    color: #475569;
+
+    font-size: 8px;
+
+    letter-spacing: .3px;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .elora-ai-widget {
+
+        right: 16px;
+
+        bottom: 16px;
+    }
+
+
+    .elora-ai-button {
+
+        width: 60px;
+
+        height: 60px;
+
+        font-size: 22px;
+    }
+
+
+    .elora-ai-chat {
+
+        right: 0;
+
+        bottom: 75px;
+
+        width:
+            min(
+                calc(100vw - 24px),
+                390px
+            );
+
+        height:
+            min(
+                75vh,
+                580px
+            );
+
+        border-radius: 22px;
+    }
+
+}
+
+
+@media (max-width: 400px) {
+
+    .elora-ai-widget {
+
+        right: 12px;
+
+        bottom: 12px;
+    }
+
+
+    .elora-ai-chat {
+
+        width:
+            calc(100vw - 20px);
+
+        height:
+            72vh;
+    }
+
+}/* ==========================================================
+   ELORA ABOUT PAGE: PREMIUM UPGRADE LAYER
+   Add at the very END of about.css (or load it after).
+   Midnight Navy x Royal Gold x Electric Cyan
+   ========================================================== */
+
+:root{
+  --gold:#DAA520;
+  --gold2:#FFD700;
+  --cyan:#00e5ff;
+  --sky:#38bdf8;
+  --muted:#b8c7db;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+
+body::selection,::selection{background:var(--gold);color:#111827}
+html{scroll-padding-top:110px}
+
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#01040d}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--sky));border-radius:20px}
+
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:8px}
+
+/* ---------- Atmosphere ---------- */
+body::before{
+  background:
+    radial-gradient(circle at 15% 20%,rgba(0,229,255,.12),transparent 30%),
+    radial-gradient(circle at 85% 15%,rgba(218,165,32,.11),transparent 30%),
+    radial-gradient(circle at 50% 90%,rgba(57,123,255,.1),transparent 35%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%);
+}
+
+/* Scroll progress bar (created by the JS snippet) */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:2000;
+  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--cyan));
+  box-shadow:0 0 18px rgba(255,215,0,.7);
+}
+
+/* ---------- Headings ---------- */
+h2{
+  letter-spacing:-.02em;
+  background:linear-gradient(90deg,#fff,var(--gold2) 60%,var(--sky));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.section-title{
+  color:var(--gold2);
+  padding:8px 18px;border-radius:999px;
+  border:1px solid rgba(255,215,0,.3);background:rgba(218,165,32,.08);
+  font-size:11px;letter-spacing:5px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar{
+  border:1px solid rgba(255,215,0,.14);
+  background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+  box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+}
+header.scrolled .navbar{border-color:rgba(255,215,0,.3);box-shadow:0 18px 55px rgba(0,0,0,.6),0 0 30px rgba(218,165,32,.08)}
+.logo{background:linear-gradient(90deg,#fff,var(--gold2),var(--gold),var(--sky));-webkit-background-clip:text;background-clip:text}
+.logo::after{background:var(--gold2);box-shadow:0 0 10px var(--gold2),0 0 25px var(--gold),0 0 45px rgba(218,165,32,.7)}
+.nav-links a::before{background:linear-gradient(90deg,var(--gold),var(--sky));box-shadow:0 0 10px var(--gold)}
+.nav-links a:hover,.nav-links .active{text-shadow:0 0 15px rgba(255,215,0,.6)}
+.menu-btn{color:var(--gold2);border-color:rgba(218,165,32,.3)}
+.menu-btn:hover,.menu-btn.active{color:#111827;background:linear-gradient(135deg,var(--gold),var(--gold2))}
+
+.join-btn,.primary-btn{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#111827;font-weight:800;
+  box-shadow:0 0 30px rgba(218,165,32,.4);
+}
+.join-btn:hover,.primary-btn:hover{box-shadow:0 0 28px rgba(255,215,0,.6),0 0 70px rgba(218,165,32,.3)}
+.primary-btn::before{
+  content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,.7),transparent);
+  transform:skewX(-20deg);transition:left .7s ease;
+}
+.primary-btn:hover::before{left:140%}
+
+@media(max-width:900px){
+  .nav-links{border-color:rgba(218,165,32,.25)}
+  .nav-links a:hover,.nav-links .active{background:rgba(218,165,32,.12);color:var(--gold2);text-shadow:none}
+}
+
+/* ---------- Hero ---------- */
+.page-hero::before{
+  background:
+    radial-gradient(circle at 15% 30%,rgba(0,229,255,.3),transparent 34%),
+    radial-gradient(circle at 85% 20%,rgba(218,165,32,.22),transparent 40%),
+    radial-gradient(circle at 50% 90%,rgba(57,123,255,.2),transparent 45%),
+    linear-gradient(135deg,#020617,#07142a,#020617);
+}
+.page-hero::after{
+  background-image:
+    linear-gradient(rgba(255,215,0,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.06) 1px,transparent 1px);
+}
+.page-hero h1{
+  background:linear-gradient(100deg,#fff 5%,var(--gold2) 45%,var(--sky) 90%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:heroShimmer 9s linear infinite;
+  text-shadow:none;
+  filter:drop-shadow(0 0 40px rgba(218,165,32,.18));
+}
+@keyframes heroShimmer{to{background-position:200% center}}
+.hero-scroll i{color:var(--gold2)}
+
+#globe{
+  border-color:rgba(255,215,0,.22);
+  background:
+    radial-gradient(circle at 35% 30%,rgba(255,255,255,.2),transparent 7%),
+    radial-gradient(circle,rgba(218,165,32,.16),rgba(0,229,255,.05) 45%,transparent 70%);
+  box-shadow:inset -40px -30px 100px rgba(0,114,255,.18),0 0 110px rgba(218,165,32,.16);
+}
+#globe::before{border-color:rgba(255,215,0,.22);box-shadow:0 0 35px rgba(218,165,32,.15)}
+#globe::after{border-color:rgba(0,229,255,.2)}
+
+/* ---------- Story image card ---------- */
+.image-card{
+  border:1px solid rgba(255,215,0,.22);
+  background:
+    radial-gradient(circle,rgba(218,165,32,.12),rgba(255,255,255,.03) 45%,rgba(255,255,255,.02)),
+    linear-gradient(160deg,rgba(13,27,58,.8),rgba(3,9,25,.9));
+  box-shadow:inset 0 0 60px rgba(218,165,32,.05),0 0 90px rgba(218,165,32,.14),0 30px 70px rgba(0,0,0,.5);
+  transform-style:preserve-3d;
+}
+.image-card::before{background:radial-gradient(circle,rgba(255,215,0,.24),transparent 68%)}
+.image-card i{
+  color:var(--gold2);
+  filter:drop-shadow(0 0 15px var(--gold2)) drop-shadow(0 0 45px rgba(218,165,32,.55));
+  animation:goldIconPulse 4s ease-in-out infinite;
+}
+@keyframes goldIconPulse{
+  0%,100%{filter:drop-shadow(0 0 15px var(--gold2)) drop-shadow(0 0 35px rgba(218,165,32,.4))}
+  50%{filter:drop-shadow(0 0 25px var(--gold2)) drop-shadow(0 0 70px rgba(218,165,32,.7))}
+}
+.globe-ring{border-color:rgba(255,215,0,.3)}
+.ring-two{border-color:rgba(0,229,255,.3)}
+.orbit-dot{background:var(--gold2);box-shadow:0 0 10px var(--gold2),0 0 25px var(--gold)}
+.dot-two{background:var(--cyan);box-shadow:0 0 10px var(--cyan),0 0 25px var(--cyan)}
+
+/* ---------- Mission cards: spotlight ---------- */
+.glass-card{
+  --mx:50%;--my:0%;
+  background:
+    radial-gradient(380px circle at var(--mx) var(--my),rgba(255,215,0,.13),transparent 55%),
+    linear-gradient(160deg,rgba(13,27,58,.92),rgba(3,9,25,.96));
+  border:1px solid rgba(255,215,0,.14);
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+}
+.glass-card::before{background:rgba(0,229,255,.12)}
+.glass-card:hover{
+  border-color:var(--gold);
+  box-shadow:0 25px 65px rgba(0,0,0,.5),0 0 38px rgba(218,165,32,.2);
+}
+.glass-card::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);
+  transform:scaleX(0);transition:transform .5s var(--ease);
+}
+.glass-card:hover::after{transform:scaleX(1)}
+.card-number{
+  color:transparent;-webkit-text-stroke:1px rgba(255,215,0,.35);opacity:.7;font-size:46px;
+}
+.glass-card i{
+  width:78px;height:78px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:32px;color:var(--gold2);border-radius:20px;
+  background:rgba(218,165,32,.12);border:1px solid rgba(255,215,0,.25);
+  box-shadow:0 0 28px rgba(218,165,32,.22);filter:none;
+  transition:transform .5s var(--ease),background .4s,color .4s;
+}
+.glass-card:hover i{transform:rotate(-8deg) scale(1.1);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111827}
+
+/* ---------- Timeline: glowing spine ---------- */
+.timeline-wrapper::before{
+  background:linear-gradient(to bottom,transparent,var(--gold2) 10%,var(--cyan) 50%,var(--gold2) 90%,transparent);
+  box-shadow:0 0 18px rgba(218,165,32,.45);
+}
+.circle{
+  color:var(--gold2);border-color:var(--gold2);
+  background:radial-gradient(circle,#14214a,#020617);
+  box-shadow:0 0 22px rgba(218,165,32,.5),inset 0 0 15px rgba(218,165,32,.15);
+}
+.circle:hover{box-shadow:0 0 20px var(--gold2),0 0 60px rgba(218,165,32,.7)}
+.timeline-item .content{
+  background:linear-gradient(160deg,rgba(13,27,58,.85),rgba(3,9,25,.92));
+  border:1px solid rgba(255,215,0,.14);
+}
+.timeline-item .content:hover{border-color:var(--gold);box-shadow:0 18px 45px rgba(218,165,32,.15)}
+.timeline-label{color:var(--gold2)}
+.timeline-item h3{color:#fff}
+
+/* ---------- Core values ---------- */
+.value{
+  background:linear-gradient(160deg,rgba(13,27,58,.85),rgba(3,9,25,.92));
+  border:1px solid rgba(255,215,0,.12);
+}
+.value:hover{
+  background:linear-gradient(160deg,rgba(218,165,32,.14),rgba(3,9,25,.92));
+  border-color:var(--gold);box-shadow:0 18px 45px rgba(218,165,32,.18);
+}
+.value-icon{filter:drop-shadow(0 0 12px rgba(255,215,0,.3))}
+
+/* ---------- CTA ---------- */
+.cta{
+  background:
+    radial-gradient(circle at 20% 30%,rgba(218,165,32,.2),transparent 45%),
+    radial-gradient(circle at 80% 70%,rgba(0,229,255,.14),transparent 45%);
+}
+.cta::before{border-color:rgba(255,215,0,.14);box-shadow:0 0 110px rgba(218,165,32,.12);animation:ctaSpin 30s linear infinite}
+@keyframes ctaSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cta h2{font-size:clamp(34px,5vw,56px)}
+
+/* ---------- Footer ---------- */
+footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.5));border-top:1px solid rgba(255,215,0,.15)}
+footer h3{background:linear-gradient(90deg,#fff,var(--gold2),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:6px}
+.socials a{color:var(--gold2)}
+.socials a:hover{
+  color:#111827;border-color:var(--gold2);
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  box-shadow:0 0 30px rgba(218,165,32,.5);transform:translateY(-6px) rotate(8deg);
+}
+
+/* ---------- Chatbot: match gold theme ---------- */
+.elora-ai-button{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111827;box-shadow:0 0 28px rgba(218,165,32,.5),0 10px 40px rgba(0,0,0,.5)}
+.elora-ai-button:hover{box-shadow:0 0 45px rgba(255,215,0,.8),0 15px 50px rgba(0,0,0,.6)}
+.ai-pulse{border-color:rgba(255,215,0,.55)}
+
+/* ---------- Scroll reveal (needs JS snippet; safe without it) ---------- */
+.js-reveal .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js-reveal .reveal.in{opacity:1;transform:none}
+.js-reveal .timeline-item:nth-child(odd).reveal{transform:translateX(-40px)}
+.js-reveal .timeline-item:nth-child(even).reveal{transform:translateX(40px)}
+.js-reveal .timeline-item.reveal.in{transform:none}
+
+@media(max-width:900px){
+  .js-reveal .timeline-item:nth-child(odd).reveal,
+  .js-reveal .timeline-item:nth-child(even).reveal{transform:translateY(30px)}
+}
+
+/* ---------- Reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  .js-reveal .reveal{opacity:1;transform:none}
+  .page-hero h1{animation:none}
+}
