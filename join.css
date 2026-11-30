@@ -2527,3 +2527,272 @@ flex-wrap:wrap;
         min-height: 1200px;
     }
 }
+
+/* ==========================================================
+   ELORA JOIN PAGE: PREMIUM UPGRADE LAYER
+   Add this at the very END of join.css (or load it after).
+   Matches the staff page: Midnight Navy x Royal Gold x Electric Cyan
+   ========================================================== */
+
+:root{
+  --bg:#020617;
+  --gold:#DAA520;
+  --gold2:#FFD700;
+  --cyan:#00e5ff;
+  --sky:#38bdf8;
+  --text2:#cbd5e1;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+
+::selection{background:var(--gold);color:#111827}
+html{scroll-padding-top:110px}
+
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#01040d}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--sky));border-radius:20px}
+
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:8px}
+
+/* ---------- Background: add warmth + depth ---------- */
+.aurora{
+  background:
+    radial-gradient(circle at 15% 25%,rgba(0,229,255,.2),transparent 35%),
+    radial-gradient(circle at 82% 72%,rgba(218,165,32,.16),transparent 38%),
+    radial-gradient(circle at 60% 15%,rgba(57,123,255,.16),transparent 35%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-7;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%);
+}
+
+/* ---------- Navbar ---------- */
+.navbar{
+  border:1px solid rgba(255,215,0,.14);
+  background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+  box-shadow:0 20px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.logo{background:linear-gradient(90deg,#fff,var(--gold2),var(--gold),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav-links a{color:var(--text2);font-weight:500}
+.nav-links a::after{background:linear-gradient(90deg,var(--gold),var(--sky))}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a.active::after{width:100%}
+
+.join-btn,.primary-btn,.cta a,.application button,.member-card a{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#111827;font-weight:800;
+  box-shadow:0 0 30px rgba(218,165,32,.4);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.join-btn::after,.primary-btn::after,.cta a::after,.application button::after,.member-card a::after{
+  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;z-index:-1;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);transition:left .7s var(--ease);
+}
+.join-btn:hover,.primary-btn:hover,.cta a:hover,.application button:hover,.member-card a:hover{
+  transform:translateY(-5px);box-shadow:0 0 55px rgba(218,165,32,.65);
+}
+.join-btn:hover::after,.primary-btn:hover::after,.cta a:hover::after,.application button:hover::after,.member-card a:hover::after{left:140%}
+
+/* ---------- Mobile menu (was missing) ---------- */
+.menu-btn{
+  display:none;width:48px;height:48px;align-items:center;justify-content:center;
+  border-radius:15px;color:var(--gold2);background:rgba(255,255,255,.06);
+  border:1px solid rgba(218,165,32,.3);font-size:22px;cursor:pointer;transition:.35s;
+}
+.menu-btn:hover,.menu-btn.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111827}
+
+@media(max-width:768px){
+  .navbar{position:relative}
+  .menu-btn{display:flex}
+  .navbar .join-btn{display:none}
+  .nav-links{
+    display:flex;flex-direction:column;gap:6px;position:absolute;top:92px;left:0;width:100%;
+    padding:14px;border-radius:25px;background:rgba(2,6,23,.97);
+    border:1px solid rgba(218,165,32,.25);backdrop-filter:blur(25px);
+    box-shadow:0 25px 60px rgba(0,0,0,.6);
+    opacity:0;visibility:hidden;transform:translateY(-15px);
+    transition:opacity .3s,transform .3s,visibility .3s;
+  }
+  .nav-links.mobile-active{opacity:1;visibility:visible;transform:none}
+  .nav-links a{display:block;padding:15px;border-radius:14px;text-align:center}
+  .nav-links a:hover,.nav-links a.active{background:rgba(218,165,32,.12);color:var(--gold2)}
+  .nav-links a::after{display:none}
+}
+
+/* ---------- Hero ---------- */
+.hero-left span{
+  display:inline-block;color:var(--gold2);letter-spacing:6px;
+  padding:8px 18px;border-radius:999px;border:1px solid rgba(255,215,0,.3);
+  background:rgba(218,165,32,.08);font-size:12px;
+}
+.hero-left h1{
+  background:linear-gradient(100deg,#fff 10%,var(--gold2) 50%,var(--sky));
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 8s linear infinite;
+}
+@keyframes shimmer{to{background-position:200% center}}
+
+.hologram::before{
+  content:"";position:absolute;width:640px;height:640px;border-radius:50%;
+  background:radial-gradient(circle,rgba(218,165,32,.22),transparent 70%);
+  filter:blur(50px);animation:glowPulse 6s ease-in-out infinite;
+}
+@keyframes glowPulse{50%{transform:scale(1.12);opacity:.7}}
+.core{
+  background:radial-gradient(circle,var(--gold2),var(--gold));
+  box-shadow:0 0 90px rgba(218,165,32,.7),inset 0 0 30px rgba(255,255,255,.3);
+  z-index:2;
+}
+.ring{border-color:rgba(218,165,32,.45)}
+.ring2{border-color:rgba(0,229,255,.4)}
+
+/* ---------- Section headings ---------- */
+.benefits h2,.membership h2,.application h2,.testimonials h2,.cta h2{
+  background:linear-gradient(90deg,#fff,var(--gold2),var(--sky));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-.02em;
+}
+.benefits h2::after,.membership h2::after,.application h2::after,.testimonials h2::after{
+  content:"";display:block;width:90px;height:4px;margin:22px auto 0;border-radius:9px;
+  background:linear-gradient(90deg,var(--gold),var(--cyan));box-shadow:0 0 20px rgba(218,165,32,.5);
+}
+
+/* ---------- Benefit cards: spotlight + glowing icon ---------- */
+.benefit-card{
+  --mx:50%;--my:0%;
+  background:
+    radial-gradient(380px circle at var(--mx) var(--my),rgba(255,215,0,.13),transparent 55%),
+    linear-gradient(160deg,rgba(13,27,58,.9),rgba(3,9,25,.95));
+  border:1px solid rgba(255,215,0,.14);
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+}
+.benefit-card::before{background:radial-gradient(circle,rgba(0,229,255,.25),transparent 70%)}
+.benefit-card:hover{
+  transform:translateY(-12px);border-color:var(--gold);
+  box-shadow:0 25px 60px rgba(0,0,0,.5),0 0 35px rgba(218,165,32,.2);
+}
+.benefit-card i{
+  color:var(--gold2);background:rgba(218,165,32,.12);
+  border:1px solid rgba(255,215,0,.25);
+  box-shadow:0 0 28px rgba(218,165,32,.22);
+  transition:transform .5s var(--ease),background .4s,color .4s;
+}
+.benefit-card:hover i{transform:rotate(-8deg) scale(1.1);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111827}
+
+/* ---------- Membership: royal featured plan ---------- */
+.member-card{
+  background:linear-gradient(160deg,rgba(13,27,58,.92),rgba(3,9,25,.96));
+  border:1px solid rgba(0,229,255,.2);
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+}
+.member-card:hover{border-color:var(--cyan);box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 40px rgba(0,229,255,.16)}
+.member-card ul li::before{color:var(--cyan);text-shadow:0 0 10px rgba(0,229,255,.7)}
+
+.member-card.featured{
+  border:2px solid transparent;
+  background:
+    linear-gradient(160deg,#14214a,#050b1c 70%) padding-box,
+    conic-gradient(from var(--spin,0deg),var(--gold2),var(--cyan),var(--gold),var(--sky),var(--gold2)) border-box;
+  animation:borderSpin 7s linear infinite;
+  box-shadow:0 0 60px rgba(218,165,32,.22),0 30px 70px rgba(0,0,0,.5);
+}
+@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes borderSpin{to{--spin:360deg}}
+.popular{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111827;
+  box-shadow:0 0 25px rgba(218,165,32,.55);letter-spacing:.08em;
+}
+
+/* ---------- Stats ---------- */
+.stat{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(255,215,0,.14);
+}
+.stat::after{
+  content:"";position:absolute;left:20%;right:20%;bottom:0;height:3px;border-radius:9px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.7;
+}
+.stat:hover{border-color:var(--gold);box-shadow:0 20px 50px rgba(218,165,32,.2)}
+.stat h2{
+  background:linear-gradient(180deg,#fff,var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 40px rgba(255,215,0,.25);
+}
+
+/* ---------- Application form ---------- */
+.application form,.google-application-container{
+  background:linear-gradient(160deg,rgba(13,27,58,.75),rgba(3,9,25,.85));
+  border:1px solid rgba(255,215,0,.2);
+  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 40px rgba(218,165,32,.07);
+}
+.application input,.application select,.application textarea{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
+}
+.application input:focus,.application textarea:focus,.application select:focus{
+  border-color:var(--gold2);background:rgba(218,165,32,.05);
+  box-shadow:0 0 0 4px rgba(218,165,32,.12),0 0 25px rgba(218,165,32,.2);
+}
+.application button{border-radius:18px;letter-spacing:.03em}
+
+/* Google Form iframe: responsive height + soft frame */
+.google-application-container iframe{min-height:min(1100px,150vh);border-radius:14px}
+
+/* ---------- Testimonials ---------- */
+.testimonial{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(13,27,58,.85),rgba(3,9,25,.92));
+  border:1px solid rgba(255,215,0,.14);
+}
+.testimonial::before{
+  content:"\201C";position:absolute;top:-10px;right:28px;font-size:140px;line-height:1;
+  font-weight:800;color:rgba(255,215,0,.1);pointer-events:none;
+}
+.testimonial:hover{border-color:var(--gold);box-shadow:0 20px 50px rgba(218,165,32,.18)}
+.testimonial h4{color:var(--gold2)}
+
+/* ---------- CTA ---------- */
+.cta{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(218,165,32,.22),transparent 45%),
+    radial-gradient(circle at 85% 80%,rgba(0,229,255,.16),transparent 45%),
+    linear-gradient(135deg,rgba(13,27,58,.8),rgba(3,9,25,.9));
+  border:1px solid rgba(255,215,0,.25);
+  box-shadow:0 0 70px rgba(218,165,32,.1);
+}
+.cta::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px);
+}
+
+/* ---------- Footer ---------- */
+footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.45));border-top:1px solid rgba(255,215,0,.15)}
+footer h2{background:linear-gradient(90deg,#fff,var(--gold2),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.socials a{color:var(--gold2)}
+.socials a:hover{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111827;box-shadow:0 0 30px rgba(218,165,32,.5);transform:translateY(-6px) rotate(8deg)}
+
+/* ---------- Scroll reveal (works with the JS snippet; harmless without it) ---------- */
+.js-reveal .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js-reveal .reveal.in{opacity:1;transform:none}
+
+/* ---------- Chatbot button: match gold theme ---------- */
+.elora-ai-button{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111827;box-shadow:0 0 28px rgba(218,165,32,.5),0 10px 40px rgba(0,0,0,.5)}
+.ai-pulse{border-color:rgba(255,215,0,.55)}
+
+/* ---------- Tablet / mobile polish ---------- */
+@media(max-width:1100px){
+  .member-card.featured{transform:none}
+}
+@media(max-width:600px){
+  .hero-left h1{font-size:38px}
+  .hologram::before{width:380px;height:380px}
+  .stat h2{font-size:44px}
+}
+
+/* ---------- Accessibility: reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .js-reveal .reveal{opacity:1;transform:none}
+}
