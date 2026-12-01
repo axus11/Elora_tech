@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELORA | Sign In</title>
+<link rel="stylesheet" href="staff.css">
+<link rel="stylesheet" href="media.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+<div class="bg-grid"></div><div class="aurora"></div><div class="particles"></div>
+<header><nav class="navbar">
+  <div class="logo">ELORA</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li><li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li><li><a href="media.html">Media</a></li>
+    <li><a href="staff.html">Staff</a></li>
+  </ul>
+  <button class="menu-btn" aria-label="Open navigation menu"><i class="fa-solid fa-bars"></i></button>
+  <a href="join.html" class="join-btn">Join ELORA</a>
+</nav></header>
+
+<main class="auth-wrap">
+  <div class="auth-card">
+    <aside class="auth-side">
+      <span class="pill">MEMBER ACCESS</span>
+      <h1>Welcome to the <b>ELORA</b> network</h1>
+      <p>Sign in to unlock members-only documentaries, live streams and early news.</p>
+      <ul>
+        <li><i class="fa-solid fa-film"></i> Exclusive documentaries</li>
+        <li><i class="fa-solid fa-tower-broadcast"></i> Live broadcasts</li>
+        <li><i class="fa-solid fa-bell"></i> First access to news</li>
+      </ul>
+    </aside>
+
+    <section class="auth-panel">
+      <div class="tabs"><button type="button" class="on" data-tab="signin">Sign in</button><button type="button" data-tab="signup">Create account</button></div>
+
+      <form id="signin" novalidate>
+        <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<span class="pw"><input id="si-pass" name="password" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="eye" data-for="si-pass">Show</button></span></label>
+        <label class="check"><input type="checkbox" name="remember"> Keep me signed in</label>
+        <button class="submit" type="submit"><span>Sign in</span></button>
+        <p class="msg" role="alert"></p>
+      </form>
+
+      <form id="signup" hidden novalidate>
+        <label>Full name<input name="name" autocomplete="name" placeholder="Your name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<span class="pw"><input id="su-pass" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required><button type="button" class="eye" data-for="su-pass">Show</button></span></label>
+        <div class="meter-row"><div class="meter"><i id="meter" data-s="0"></i></div><small id="meterLabel"></small></div>
+        <label>Confirm password<input name="confirm" type="password" autocomplete="new-password" placeholder="Repeat password" required></label>
+        <label class="check"><input type="checkbox" name="terms"> I agree to the ELORA terms and privacy policy</label>
+        <button class="submit" type="submit"><span>Create account</span></button>
+        <p class="msg" role="alert"></p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script src="auth.js"></script>
+<script>document.addEventListener('DOMContentLoaded', EloraAuth.menu);</script>
+</body>
+</html>
