@@ -11,16 +11,6 @@ html {
     scroll-behavior: smooth;
 }
 
-body {
-    background: #020617;
-    color: #ffffff;
-    overflow-x: hidden;
-}
-
-body::selection {
-    background: #00c6ff;
-    color: #020617;
-}
 
 
 /* =========================================================
