@@ -1846,865 +1846,293 @@ footer p {
             .01ms !important;
     }
 }
-/* =====================================================
-   ELORA AI CHATBOT
-===================================================== */
+/* ==========================================================
+   ELORA HOME PAGE: PREMIUM UPGRADE LAYER
+   Add at the very END of your home CSS (or load it after).
+   Midnight Navy x Royal Gold x Electric Cyan
+   NOTE: the chatbot now lives in elora-ai.css, so you can
+   delete the "ELORA AI CHATBOT" block from this stylesheet.
+   ========================================================== */
 
-.elora-ai-widget {
-    position: fixed;
-    right: 30px;
-    bottom: 30px;
-    z-index: 99999;
-    font-family: 'Poppins', sans-serif;
+:root{
+  --gold:#DAA520;
+  --gold2:#FFD700;
+  --cyan:#00e5ff;
+  --sky:#38bdf8;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 
+::selection{background:var(--gold);color:#111827}
+html{scroll-padding-top:110px}
 
-/* =====================================================
-   FLOATING AI BUTTON
-===================================================== */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#01040d}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold),var(--sky));border-radius:20px}
 
-.elora-ai-button {
-    position: relative;
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:8px}
 
-    width: 68px;
-    height: 68px;
-
-    border: 1px solid rgba(255,255,255,.2);
-
-    border-radius: 50%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-
-    color: white;
-
-    font-size: 25px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #00c6ff,
-            #0072ff
-        );
-
-    box-shadow:
-        0 0 25px rgba(0,198,255,.5),
-        0 10px 40px rgba(0,0,0,.5);
-
-    transition:
-        transform .3s ease,
-        box-shadow .3s ease;
+/* ---------- Atmosphere ---------- */
+.gradient-overlay{
+  background:
+    radial-gradient(circle at 85% 15%,rgba(218,165,32,.16),transparent 35%),
+    radial-gradient(circle at 10% 80%,rgba(0,229,255,.12),transparent 35%),
+    radial-gradient(circle at 50% 50%,rgba(57,123,255,.07),transparent 50%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.55) 100%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px);
+}
+.scroll-progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:100000;
+  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--cyan));
+  box-shadow:0 0 18px rgba(255,215,0,.7);
 }
 
-
-.elora-ai-button:hover {
-
-    transform:
-        translateY(-5px)
-        scale(1.05);
-
-    box-shadow:
-        0 0 45px rgba(0,198,255,.8),
-        0 15px 50px rgba(0,0,0,.6);
-
+/* ---------- Loader ---------- */
+#loader{
+  background:
+    radial-gradient(circle at 50% 45%,rgba(218,165,32,.14),transparent 45%),
+    #050816;
+  overflow:hidden;
+}
+#loader::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(rgba(255,215,0,.04) 1px,transparent 1px) 0 0/60px 60px,
+    linear-gradient(90deg,rgba(0,229,255,.04) 1px,transparent 1px) 0 0/60px 60px;
+  mask-image:radial-gradient(circle,#000,transparent 70%);
+  -webkit-mask-image:radial-gradient(circle,#000,transparent 70%);
+}
+#loader::after{
+  content:"";position:absolute;left:0;right:0;height:140px;top:-140px;
+  background:linear-gradient(180deg,transparent,rgba(0,229,255,.1),transparent);
+  animation:loaderScan 2.4s linear infinite;
+}
+@keyframes loaderScan{to{transform:translateY(calc(100vh + 140px))}}
+.loader-logo{
+  position:relative;
+  background:linear-gradient(90deg,#fff,var(--gold2),var(--gold),var(--sky));
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:loaderPulse 2s ease-in-out infinite,shimmer 3s linear infinite;
+  filter:drop-shadow(0 0 25px rgba(218,165,32,.4));
+}
+@keyframes shimmer{to{background-position:200% center}}
+.loader-subtitle{color:#8fa3c4;letter-spacing:5px}
+.loader-bar{height:5px;background:rgba(255,255,255,.08);box-shadow:0 0 20px rgba(218,165,32,.1)}
+.loader-progress{
+  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--cyan));
+  box-shadow:0 0 18px rgba(255,215,0,.7);
 }
 
+/* ---------- Navbar ---------- */
+.navbar{
+  border:1px solid rgba(255,215,0,.14);
+  background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+  box-shadow:0 20px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.navbar.scrolled{border-color:rgba(255,215,0,.3);box-shadow:0 18px 55px rgba(0,0,0,.6),0 0 30px rgba(218,165,32,.08)}
+.logo{background:linear-gradient(90deg,#fff,var(--gold2),var(--gold),var(--sky));-webkit-background-clip:text;background-clip:text}
+.nav-links a::after{background:linear-gradient(90deg,var(--gold),var(--sky));box-shadow:0 0 10px rgba(218,165,32,.6)}
+.nav-links a:hover,.nav-links .active{color:#fff;text-shadow:0 0 15px rgba(255,215,0,.5)}
+.nav-links .active::after{width:100%}
+.menu-btn{color:var(--gold2);border-color:rgba(218,165,32,.3);transition:.35s}
+.menu-btn:hover,.menu-btn.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111827;box-shadow:0 0 25px rgba(218,165,32,.5)}
 
-.elora-ai-button i {
+.join-btn,.primary-btn,.back-to-top{
+  position:relative;overflow:hidden;isolation:isolate;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#111827;font-weight:800;
+  box-shadow:0 0 30px rgba(218,165,32,.4);
+}
+.back-to-top{position:fixed}
+.join-btn::after,.primary-btn::after{
+  content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;z-index:-1;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-20deg);transition:left .7s var(--ease);
+}
+.join-btn:hover,.primary-btn:hover{box-shadow:0 0 55px rgba(218,165,32,.65)}
+.join-btn:hover::after,.primary-btn:hover::after{left:140%}
+.secondary-btn:hover{border-color:var(--gold2);background:rgba(218,165,32,.1);box-shadow:0 0 30px rgba(218,165,32,.2)}
 
-    position: relative;
-
-    z-index: 2;
+@media(max-width:991px){
+  .nav-links{border-color:rgba(218,165,32,.25)}
+  .nav-links a:hover,.nav-links .active{background:rgba(218,165,32,.12);color:var(--gold2);text-shadow:none}
+  .nav-links a::after{display:none}
 }
 
+/* ---------- Hero ---------- */
+.tag{
+  color:var(--gold2);border-color:rgba(255,215,0,.3);background:rgba(218,165,32,.08);
+  box-shadow:0 0 25px rgba(218,165,32,.1);
+}
+.tag-dot{background:var(--gold2);box-shadow:0 0 15px var(--gold2)}
+.hero h1 span{
+  background:linear-gradient(100deg,#fff 5%,var(--gold2) 50%,var(--sky) 95%);
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shimmer 8s linear infinite;
+  filter:drop-shadow(0 0 40px rgba(218,165,32,.2));
+}
+.hero p{color:#b8c7db}
 
-/* PULSE */
+/* ---------- Globe: gold-cyan tech sphere ---------- */
+.globe-glow{background:radial-gradient(circle,rgba(218,165,32,.3),rgba(0,229,255,.1) 45%,transparent 70%)}
+.globe-wrapper::before{                         /* rotating HUD ring */
+  content:"";position:absolute;inset:-4%;border-radius:50%;
+  border:1px dashed rgba(255,215,0,.35);
+  animation:globeHud 40s linear infinite;
+}
+.globe-wrapper::after{                          /* radar sweep */
+  content:"";position:absolute;inset:2%;border-radius:50%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 80%,rgba(0,229,255,.22) 95%,transparent 100%);
+  -webkit-mask:radial-gradient(circle,transparent 70%,#000 71%);
+          mask:radial-gradient(circle,transparent 70%,#000 71%);
+  animation:globeHud 6s linear infinite;
+}
+@keyframes globeHud{to{transform:rotate(360deg)}}
+.globe-sphere{
+  border-color:rgba(255,215,0,.6);
+  background:radial-gradient(circle at 35% 30%,rgba(255,215,0,.22),rgba(0,114,255,.14) 35%,rgba(2,6,23,.95) 75%);
+  box-shadow:inset -35px -20px 70px rgba(0,0,0,.8),inset 15px 15px 45px rgba(255,215,0,.14),0 0 70px rgba(218,165,32,.28);
+}
+.latitude,.longitude{border-color:rgba(0,229,255,.3)}
+.orbit{border-color:rgba(255,215,0,.5)}
+.orbit-two{border-color:rgba(0,229,255,.3)}
+.orbit-three{border-color:rgba(218,165,32,.28)}
+.globe-core{box-shadow:0 0 10px #fff,0 0 25px var(--gold2),0 0 45px var(--gold)}
+.globe-dot{background:var(--gold2);box-shadow:0 0 15px var(--gold2)}
+.dot-two{background:var(--cyan);box-shadow:0 0 15px var(--cyan)}
+.globe-label{color:var(--gold2);border-color:rgba(255,215,0,.3);background:rgba(5,8,22,.8);box-shadow:0 0 25px rgba(218,165,32,.15)}
+.scroll-line{background:linear-gradient(var(--gold2),transparent)}
 
-.ai-pulse {
+/* ---------- Section headings ---------- */
+.section-title,.section-heading span{
+  display:inline-block;color:var(--gold2);
+  padding:8px 18px;border-radius:999px;
+  border:1px solid rgba(255,215,0,.3);background:rgba(218,165,32,.08);
+  font-size:11px;letter-spacing:5px;
+}
+.about h2,.section-heading h2,.cta h2{
+  background:linear-gradient(90deg,#fff,var(--gold2) 60%,var(--sky));
+  -webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em;
+}
+.about h2 span{color:var(--gold2);-webkit-text-fill-color:var(--gold2)}
 
-    position: absolute;
+/* ---------- Pillar cards ---------- */
+.card,.service-card,.stat{
+  --mx:50%;--my:0%;
+  background:
+    radial-gradient(360px circle at var(--mx) var(--my),rgba(255,215,0,.13),transparent 55%),
+    linear-gradient(160deg,rgba(13,27,58,.9),rgba(3,9,25,.95));
+  border:1px solid rgba(255,215,0,.14);
+  transition:transform .4s var(--ease),border-color .4s,box-shadow .4s;
+}
+.card:hover,.service-card:hover,.stat:hover{
+  border-color:var(--gold);
+  box-shadow:0 25px 60px rgba(0,0,0,.5),0 0 35px rgba(218,165,32,.2);
+}
+.card i{
+  width:70px;height:70px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:20px;color:var(--gold2);font-size:1.7rem;
+  background:rgba(218,165,32,.12);border:1px solid rgba(255,215,0,.25);
+  box-shadow:0 0 26px rgba(218,165,32,.22);
+  transition:transform .5s var(--ease),background .4s,color .4s;
+}
+.card:hover i{transform:rotate(-8deg) scale(1.1);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111827}
 
-    inset: -5px;
-
-    border-radius: 50%;
-
-    border:
-        2px solid rgba(0,198,255,.5);
-
-    animation:
-        aiPulse 2s infinite;
+/* ---------- Stats ---------- */
+.stat{position:relative;overflow:hidden}
+.stat::after{
+  content:"";position:absolute;left:20%;right:20%;bottom:0;height:3px;border-radius:9px;
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent);opacity:.7;
+}
+.stat h2{
+  background:linear-gradient(180deg,#fff,var(--gold2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 25px rgba(255,215,0,.25));
 }
 
+/* ---------- Services ---------- */
+.service-card::before{
+  content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,215,0,.07),transparent);
+  transform:skewX(-20deg);transition:left .9s var(--ease);pointer-events:none;
+}
+.service-card:hover::before{left:160%}
+.service-icon{
+  color:var(--gold2);background:rgba(218,165,32,.12);border-color:rgba(255,215,0,.25);
+  box-shadow:0 0 26px rgba(218,165,32,.2);
+  transition:transform .5s var(--ease),background .4s,color .4s;
+}
+.service-card:hover .service-icon{transform:rotate(-8deg) scale(1.1);background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111827}
+.service-card p{color:#8ea2c2}
 
-@keyframes aiPulse {
+/* ---------- CTA ---------- */
+.cta{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(218,165,32,.22),transparent 45%),
+    radial-gradient(circle at 85% 80%,rgba(0,229,255,.16),transparent 45%),
+    linear-gradient(135deg,rgba(13,27,58,.8),rgba(3,9,25,.9));
+  border:1px solid rgba(255,215,0,.25);
+  box-shadow:0 0 70px rgba(218,165,32,.1);
+}
+.cta::before{
+  content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;border-radius:50%;
+  transform:translate(-50%,-50%);border:1px solid rgba(255,215,0,.14);
+  box-shadow:0 0 100px rgba(218,165,32,.1);pointer-events:none;
+  animation:ctaSpin 30s linear infinite;
+}
+@keyframes ctaSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cta>*{position:relative}
 
-    0% {
-        transform: scale(.9);
-        opacity: 1;
-    }
+/* ---------- Partners ---------- */
+.partners-section::before{background:var(--gold)}
+.partners-heading .section-tag{color:var(--gold2);border-color:rgba(255,215,0,.3);background:rgba(218,165,32,.08);box-shadow:0 0 25px rgba(218,165,32,.1)}
+.partners-heading h2{
+  background:linear-gradient(90deg,#fff,var(--gold2) 60%,var(--sky));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.partners-heading h2 span{background:linear-gradient(90deg,var(--gold2),var(--cyan));background-clip:text;-webkit-background-clip:text}
+.partner-card{border-color:rgba(255,215,0,.16)}
+.partner-card::before{background:linear-gradient(120deg,transparent 20%,rgba(255,215,0,.1) 50%,transparent 80%)}
+.partner-card:hover{border-color:var(--gold);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 40px rgba(218,165,32,.18)}
+.partner-logo{
+  border-color:rgba(255,215,0,.4);
+  background:radial-gradient(circle,rgba(218,165,32,.14),rgba(15,23,42,.5) 70%);
+  box-shadow:0 0 30px rgba(218,165,32,.12),inset 0 0 25px rgba(218,165,32,.06);
+}
+.partner-logo::before{inset:-9px;border:1px dashed rgba(0,229,255,.4);animation:globeHud 18s linear infinite}
+.partner-card:hover .partner-logo{border-color:var(--gold2);box-shadow:0 0 40px rgba(255,215,0,.3),inset 0 0 30px rgba(218,165,32,.12)}
+.partner-card:hover .partner-logo::before{border-color:rgba(0,229,255,.7)}
+.partner-logo img{border-color:rgba(255,215,0,.6);box-shadow:0 0 22px rgba(218,165,32,.2)}
+.partner-card:hover .partner-logo img{border-color:var(--gold2);box-shadow:0 0 30px rgba(255,215,0,.4)}
+.placeholder-logo{color:var(--gold2)}
+.partner-status{color:var(--gold2);background:rgba(218,165,32,.08);border-color:rgba(255,215,0,.25)}
+.coming-soon{color:#8ea2c2;background:rgba(148,163,184,.07);border-color:rgba(148,163,184,.18)}
 
-    70% {
-        transform: scale(1.35);
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 0;
-    }
-
+/* ---------- Footer ---------- */
+footer{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.45));border-top:1px solid rgba(255,215,0,.15)}
+footer h2{background:linear-gradient(90deg,#fff,var(--gold2),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.socials a{color:var(--gold2)}
+.socials a:hover{
+  background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111827;
+  box-shadow:0 0 30px rgba(218,165,32,.5);transform:translateY(-6px) rotate(8deg);
 }
 
+/* ---------- Back to top (gold) ---------- */
+.back-to-top{color:#111827;box-shadow:0 0 30px rgba(218,165,32,.45)}
 
-/* =====================================================
-   CHAT WINDOW
-===================================================== */
+/* ---------- Scroll reveal (works with the JS snippet) ---------- */
+.js-reveal .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js-reveal .reveal.in{opacity:1;transform:none}
 
-.elora-ai-chat {
-
-    position: absolute;
-
-    right: 0;
-
-    bottom: 85px;
-
-    width: 390px;
-
-    height: 580px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    overflow: hidden;
-
-    background:
-        rgba(2,6,23,.94);
-
-    border:
-        1px solid rgba(255,255,255,.12);
-
-    border-radius: 28px;
-
-    backdrop-filter:
-        blur(30px);
-
-    -webkit-backdrop-filter:
-        blur(30px);
-
-    box-shadow:
-        0 30px 100px rgba(0,0,0,.7),
-        0 0 60px rgba(0,198,255,.12);
-
-    opacity: 0;
-
-    visibility: hidden;
-
-    transform:
-        translateY(20px)
-        scale(.95);
-
-    transform-origin:
-        bottom right;
-
-    pointer-events: none;
-
-    transition:
-        opacity .3s ease,
-        transform .3s ease,
-        visibility .3s ease;
+/* ---------- Reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  .js-reveal .reveal{opacity:1;transform:none}
+  .hero h1 span,.loader-logo{animation:none}
 }
-
-
-.elora-ai-chat.active {
-
-    opacity: 1;
-
-    visibility: visible;
-
-    transform:
-        translateY(0)
-        scale(1);
-
-    pointer-events: auto;
-}
-
-
-/* =====================================================
-   HEADER
-===================================================== */
-
-.elora-ai-header {
-
-    min-height: 78px;
-
-    padding: 15px 18px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(0,198,255,.15),
-            rgba(0,114,255,.08)
-        );
-
-    border-bottom:
-        1px solid rgba(255,255,255,.08);
-}
-
-
-.elora-ai-brand {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 12px;
-}
-
-
-.elora-ai-avatar {
-
-    width: 45px;
-    height: 45px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 14px;
-
-    color: #00111f;
-
-    background:
-        linear-gradient(
-            135deg,
-            #00c6ff,
-            #38bdf8
-        );
-
-    box-shadow:
-        0 0 25px rgba(0,198,255,.35);
-}
-
-
-.elora-ai-brand h3 {
-
-    margin: 0;
-
-    font-size: 15px;
-
-    letter-spacing: 1px;
-}
-
-
-.elora-ai-brand span {
-
-    font-size: 11px;
-
-    color: #94a3b8;
-}
-
-
-.online-dot {
-
-    display: inline-block;
-
-    width: 7px;
-    height: 7px;
-
-    margin-right: 5px;
-
-    border-radius: 50%;
-
-    background: #22c55e;
-
-    box-shadow:
-        0 0 10px #22c55e;
-}
-
-
-.elora-ai-close {
-
-    width: 38px;
-    height: 38px;
-
-    border: 0;
-
-    border-radius: 10px;
-
-    background:
-        rgba(255,255,255,.06);
-
-    color: #cbd5e1;
-
-    cursor: pointer;
-
-    font-size: 18px;
-
-    transition: .25s;
-}
-
-
-.elora-ai-close:hover {
-
-    background:
-        rgba(255,255,255,.12);
-
-    color: white;
-
-    transform:
-        rotate(90deg);
-}
-
-
-/* =====================================================
-   MESSAGES
-===================================================== */
-
-.elora-ai-messages {
-
-    flex: 1;
-
-    overflow-y: auto;
-
-    padding: 22px 18px;
-
-    scroll-behavior: smooth;
-}
-
-
-.elora-ai-messages::-webkit-scrollbar {
-
-    width: 5px;
-}
-
-
-.elora-ai-messages::-webkit-scrollbar-thumb {
-
-    background:
-        rgba(0,198,255,.35);
-
-    border-radius: 20px;
-}
-
-
-/* =====================================================
-   AI MESSAGE
-===================================================== */
-
-.ai-message {
-
-    display: flex;
-
-    gap: 10px;
-
-    margin-bottom: 18px;
-
-    animation:
-        messageIn .3s ease;
-}
-
-
-@keyframes messageIn {
-
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-}
-
-
-.message-avatar {
-
-    width: 30px;
-    height: 30px;
-
-    flex-shrink: 0;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 9px;
-
-    color: #00111f;
-
-    font-size: 12px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #00c6ff,
-            #0072ff
-        );
-}
-
-
-.message-content {
-
-    max-width: 82%;
-
-    padding: 13px 15px;
-
-    border-radius:
-        5px 18px 18px 18px;
-
-    background:
-        rgba(255,255,255,.06);
-
-    border:
-        1px solid rgba(255,255,255,.08);
-}
-
-
-.message-content p {
-
-    margin: 0 0 7px;
-
-    color: #dbeafe;
-
-    font-size: 13px;
-
-    line-height: 1.6;
-}
-
-
-.message-content p:last-of-type {
-
-    margin-bottom: 0;
-}
-
-
-.message-time {
-
-    display: block;
-
-    margin-top: 8px;
-
-    color: #64748b;
-
-    font-size: 9px;
-}
-
-
-/* =====================================================
-   USER MESSAGE
-===================================================== */
-
-.user-message {
-
-    display: flex;
-
-    justify-content: flex-end;
-
-    margin-bottom: 18px;
-
-    animation:
-        messageIn .3s ease;
-}
-
-
-.user-message .message-content {
-
-    border-radius:
-        18px 5px 18px 18px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #00c6ff,
-            #0072ff
-        );
-
-    border: none;
-}
-
-
-.user-message .message-content p {
-
-    color: white;
-
-}
-
-
-/* =====================================================
-   QUICK ACTIONS
-===================================================== */
-
-.ai-quick-actions {
-
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 8px;
-
-    margin:
-        5px 0 20px 40px;
-}
-
-
-.ai-quick-actions button {
-
-    padding: 8px 11px;
-
-    border-radius: 20px;
-
-    border:
-        1px solid rgba(0,198,255,.25);
-
-    color: #7dd3fc;
-
-    background:
-        rgba(0,198,255,.06);
-
-    font-family: inherit;
-
-    font-size: 10px;
-
-    cursor: pointer;
-
-    transition: .25s;
-}
-
-
-.ai-quick-actions button:hover {
-
-    background:
-        rgba(0,198,255,.15);
-
-    border-color:
-        #00c6ff;
-
-    transform:
-        translateY(-2px);
-}
-
-
-/* =====================================================
-   TYPING INDICATOR
-===================================================== */
-
-.elora-ai-typing {
-
-    display: none;
-
-    align-items: center;
-
-    gap: 10px;
-
-    padding:
-        0 18px 10px;
-}
-
-
-.elora-ai-typing.active {
-
-    display: flex;
-}
-
-
-.typing-avatar {
-
-    width: 30px;
-    height: 30px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 9px;
-
-    color: #00111f;
-
-    font-size: 12px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #00c6ff,
-            #0072ff
-        );
-}
-
-
-.typing-dots {
-
-    display: flex;
-
-    gap: 4px;
-
-    padding:
-        10px 14px;
-
-    border-radius: 15px;
-
-    background:
-        rgba(255,255,255,.06);
-}
-
-
-.typing-dots span {
-
-    width: 5px;
-    height: 5px;
-
-    border-radius: 50%;
-
-    background: #00c6ff;
-
-    animation:
-        typing 1.2s infinite;
-}
-
-
-.typing-dots span:nth-child(2) {
-    animation-delay: .15s;
-}
-
-
-.typing-dots span:nth-child(3) {
-    animation-delay: .3s;
-}
-
-
-@keyframes typing {
-
-    0%, 60%, 100% {
-        transform: translateY(0);
-        opacity: .4;
-    }
-
-    30% {
-        transform: translateY(-5px);
-        opacity: 1;
-    }
-
-}
-
-
-/* =====================================================
-   INPUT
-===================================================== */
-
-.elora-ai-input-area {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 8px;
-
-    padding: 12px 15px;
-
-    border-top:
-        1px solid rgba(255,255,255,.08);
-
-    background:
-        rgba(0,0,0,.15);
-}
-
-
-#elora-ai-input {
-
-    flex: 1;
-
-    min-width: 0;
-
-    height: 45px;
-
-    padding:
-        0 15px;
-
-    border:
-        1px solid rgba(255,255,255,.1);
-
-    border-radius: 14px;
-
-    outline: none;
-
-    color: white;
-
-    background:
-        rgba(255,255,255,.06);
-
-    font-family: inherit;
-
-    font-size: 12px;
-
-    transition: .25s;
-}
-
-
-#elora-ai-input:focus {
-
-    border-color:
-        rgba(0,198,255,.6);
-
-    box-shadow:
-        0 0 20px rgba(0,198,255,.08);
-}
-
-
-#elora-ai-input::placeholder {
-
-    color: #64748b;
-}
-
-
-#elora-ai-send {
-
-    width: 45px;
-    height: 45px;
-
-    flex-shrink: 0;
-
-    border: none;
-
-    border-radius: 14px;
-
-    color: #00111f;
-
-    background:
-        linear-gradient(
-            135deg,
-            #00c6ff,
-            #0072ff
-        );
-
-    cursor: pointer;
-
-    transition: .25s;
-}
-
-
-#elora-ai-send:hover {
-
-    transform:
-        translateY(-2px);
-
-    box-shadow:
-        0 0 25px rgba(0,198,255,.5);
-}
-
-
-#elora-ai-send:disabled {
-
-    opacity: .5;
-
-    cursor: not-allowed;
-
-    transform: none;
-}
-
-
-/* =====================================================
-   FOOTER
-===================================================== */
-
-.elora-ai-footer {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    padding:
-        7px 15px 10px;
-
-    color: #475569;
-
-    font-size: 8px;
-
-    letter-spacing: .3px;
-}
-
-
-/* =====================================================
-   MOBILE
-===================================================== */
-
-@media (max-width: 600px) {
-
-    .elora-ai-widget {
-
-        right: 16px;
-
-        bottom: 16px;
-    }
-
-
-    .elora-ai-button {
-
-        width: 60px;
-
-        height: 60px;
-
-        font-size: 22px;
-    }
-
-
-    .elora-ai-chat {
-
-        right: 0;
-
-        bottom: 75px;
-
-        width:
-            min(
-                calc(100vw - 24px),
-                390px
-            );
-
-        height:
-            min(
-                75vh,
-                580px
-            );
-
-        border-radius: 22px;
-    }
-
-}
-
-
-@media (max-width: 400px) {
-
-    .elora-ai-widget {
-
-        right: 12px;
-
-        bottom: 12px;
-    }
-
-
-    .elora-ai-chat {
-
-        width:
-            calc(100vw - 20px);
-
-        height:
-            72vh;
-    }
-
-}
-
 /* =========================================
    ELORA — STRATEGIC PARTNERS | PREMIUM UI
 ========================================= */
