@@ -1,4 +1,13 @@
 
+/* =========================================================
+   ELORA TECH — ABOUT PAGE
+   Premium AI Company Design
+   ========================================================= */
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
 
 * {
     margin: 0;
@@ -11,6 +20,16 @@ html {
     scroll-behavior: smooth;
 }
 
+body {
+    background: #020617;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+body::selection {
+    background: #00c6ff;
+    color: #020617;
+}
 
 
 /* =========================================================
@@ -2786,11 +2805,8 @@ footer > p:last-child {
   .ai-quick-actions button{opacity:1}
   .elora-ai-chat{clip-path:none}
 }
-}/* ==========================================================
-   ELORA ABOUT PAGE: PREMIUM UPGRADE LAYER
-   Add at the very END of about.css (or load it after).
-   Midnight Navy x Royal Gold x Electric Cyan
-   ========================================================== */
+
+
 
 :root{
   --gold:#DAA520;
