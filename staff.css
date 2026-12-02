@@ -4506,3 +4506,256 @@ display:none;
 @media(prefers-reduced-motion:reduce){
   .elite-photo::before,.lead-frame::before,.elite-ring,.lead-orbit{animation:none!important}
 }
+/* ==========================================================
+   ELORA HIERARCHY: rank-based leadership cards
+   Add at the END of staff.css. Only uses new .tier / .rk-* classes.
+   The higher the rank, the bigger, brighter and more animated.
+     I   CEO        : gold sovereign (arch portrait, sun rays, foil name)
+     II  Co-Founder : royal neon (violet / pink / cyan)
+     III Directors  : HUD tech cards (cyan / violet)
+     IV  Officers   : clean glass cards (member accent colors)
+   ========================================================== */
+@property --rot{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+/* ---------- member colors ---------- */
+[data-member=selah]    {--a:#ffd782;--b:#00e5ff;--c:#fff3b0}
+[data-member=biruk]    {--a:#a855f7;--b:#00f5ff;--c:#ff36c7}
+[data-member=merry]    {--a:#00e5ff;--b:#397bff;--c:#7dd3fc}
+[data-member=betselot] {--a:#8b5cf6;--b:#00e5ff;--c:#c4b5fd}
+[data-member=kenean]   {--a:#42ffb0;--b:#00e5ff;--c:#a7f3d0}
+[data-member=maramawit]{--a:#ffd166;--b:#ff7a59;--c:#fde68a}
+[data-member=edlawit]  {--a:#ff4fd8;--b:#ffd166;--c:#fbcfe8}
+
+/* ---------- hierarchy frame + glowing spine ---------- */
+.hierarchy{position:relative;max-width:1300px;margin:0 auto;display:grid;gap:70px;perspective:1600px}
+.hierarchy::before{
+  content:"";position:absolute;left:50%;top:30px;bottom:30px;width:2px;z-index:-1;transform:translateX(-50%);
+  background:linear-gradient(#ffd782,#a855f7 35%,#00e5ff 65%,transparent);opacity:.28;box-shadow:0 0 18px rgba(255,215,130,.35);
+}
+.tier-head{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:34px}
+.tier-head::before,.tier-head::after{content:"";flex:1;max-width:260px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,215,130,.55))}
+.tier-head::after{transform:scaleX(-1)}
+.tier-num{
+  min-width:56px;height:56px;padding:0 14px;display:grid;place-items:center;border-radius:50%;
+  font-size:1.15rem;font-weight:900;letter-spacing:.05em;color:#111827;
+  background:linear-gradient(135deg,#DAA520,#FFD700);box-shadow:0 0 0 6px rgba(255,215,0,.1),0 0 30px rgba(255,215,0,.5);
+}
+.tier-name{font-size:12px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:#cbd5e1;white-space:nowrap}
+.tier-grid{display:grid;gap:34px}
+.tier-3 .tier-grid{grid-template-columns:repeat(2,1fr)}
+.tier-4 .tier-grid{grid-template-columns:repeat(3,1fr)}
+
+/* ==========================================================
+   SHARED CARD ENGINE
+   ========================================================== */
+.rk-card{
+  --mx:50%;--my:50%;--px:0;--py:0;
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(560px circle at var(--mx) var(--my),color-mix(in srgb,var(--a) 15%,transparent),transparent 55%),
+    linear-gradient(150deg,#101c3c,#050b1c 62%,#020617);
+  box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);
+  transform-style:preserve-3d;transition:transform .25s ease,box-shadow .5s;
+}
+.rk-card::before{                                   /* animated light border */
+  content:"";position:absolute;inset:0;padding:var(--bw,2px);border-radius:inherit;z-index:-1;pointer-events:none;
+  background:conic-gradient(from var(--rot),transparent 0 45%,var(--a) 62%,var(--b) 78%,var(--c) 90%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:rkSpin var(--spd,8s) linear infinite;
+}
+@keyframes rkSpin{to{--rot:360deg}}
+.rk-card:hover{box-shadow:0 45px 110px rgba(0,0,0,.6),0 0 60px color-mix(in srgb,var(--a) 22%,transparent),inset 0 1px 0 rgba(255,255,255,.1)}
+
+/* photo frame: no rotation, scan line + corner brackets */
+.rk-portrait{position:relative;margin:0;transform:translateZ(50px)}
+.rk-photo{
+  position:relative;padding:6px;
+  background:linear-gradient(160deg,var(--a),transparent 38%,transparent 62%,var(--b));
+  box-shadow:0 24px 55px rgba(0,0,0,.55),0 0 40px color-mix(in srgb,var(--a) 30%,transparent);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .4s;
+}
+.rk-photo img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center top;background:#050b1c;
+  filter:saturate(.95) contrast(1.04);
+  transform:translate(calc(var(--px)*-3px),calc(var(--py)*-3px));transition:transform .2s ease-out,filter .4s;
+}
+.rk-card:hover .rk-photo img{transform:scale(1.04) translate(calc(var(--px)*-3px),calc(var(--py)*-3px));filter:saturate(1.2) contrast(1.06)}
+.rk-photo::before{
+  content:"";position:absolute;inset:6px;z-index:2;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--a) 42%,transparent) 50%,transparent) 0 -70%/100% 38% no-repeat;
+  animation:rkScan 5.2s ease-in-out infinite;
+}
+@keyframes rkScan{0%{background-position:0 -70%}60%,100%{background-position:0 170%}}
+
+.rk-rankchip{
+  position:absolute;left:50%;bottom:-15px;z-index:4;transform:translateX(-50%);white-space:nowrap;
+  padding:8px 18px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.18em;color:#0b1020;
+  background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 55%,#fff));
+  box-shadow:0 8px 26px color-mix(in srgb,var(--a) 50%,transparent);
+}
+.rk-corners{
+  position:absolute;inset:18px;z-index:1;pointer-events:none;opacity:.6;transition:opacity .4s,inset .4s;
+  background:
+    linear-gradient(var(--a),var(--a)) 0 0/24px 2px no-repeat,linear-gradient(var(--a),var(--a)) 0 0/2px 24px no-repeat,
+    linear-gradient(var(--b),var(--b)) 100% 0/24px 2px no-repeat,linear-gradient(var(--b),var(--b)) 100% 0/2px 24px no-repeat,
+    linear-gradient(var(--b),var(--b)) 0 100%/24px 2px no-repeat,linear-gradient(var(--b),var(--b)) 0 100%/2px 24px no-repeat,
+    linear-gradient(var(--a),var(--a)) 100% 100%/24px 2px no-repeat,linear-gradient(var(--a),var(--a)) 100% 100%/2px 24px no-repeat;
+}
+.rk-card:hover .rk-corners{opacity:1;inset:12px}
+
+/* text parts */
+.rk-content{position:relative;transform:translateZ(25px)}
+.rk-badge{display:inline-block;margin-bottom:20px;padding:9px 18px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--a);background:color-mix(in srgb,var(--a) 10%,transparent);border:1px solid color-mix(in srgb,var(--a) 40%,transparent)}
+.rk-org{margin:0 0 10px;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--b)}
+.rk-name{margin:0 0 14px;font-weight:900;letter-spacing:-.04em;line-height:1.08;background:linear-gradient(100deg,#fff 0%,var(--a) 38%,var(--b) 68%,#fff 100%);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rkShine 7s linear infinite}
+@keyframes rkShine{to{background-position:250% center}}
+.rk-title{display:inline-block;margin:0;padding:10px 18px;border-radius:12px;font-size:12.5px;font-weight:900;letter-spacing:.13em;color:var(--a);background:linear-gradient(100deg,color-mix(in srgb,var(--a) 14%,transparent),color-mix(in srgb,var(--b) 8%,transparent));border:1px solid color-mix(in srgb,var(--a) 42%,transparent)}
+.rk-rule{width:min(260px,70%);height:2px;margin:26px 0 20px;border:0;background:linear-gradient(90deg,var(--a),var(--b),transparent);box-shadow:0 0 14px color-mix(in srgb,var(--a) 60%,transparent)}
+.rk-bio{margin:0;color:#c3cfe3;line-height:1.9}
+.rk-tags{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0 0;padding:0;list-style:none}
+.rk-tags li{padding:8px 14px;border-radius:10px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#e6efff;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);transition:.3s}
+.rk-tags li:hover{color:var(--a);border-color:var(--a);transform:translateY(-4px);box-shadow:0 8px 22px color-mix(in srgb,var(--a) 28%,transparent)}
+.rk-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.09)}
+.rk-status{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.16em;color:#93a8c8}
+.rk-status::before{content:"";width:9px;height:9px;border-radius:50%;background:#22ff9a;box-shadow:0 0 12px #22ff9a;animation:rkBlink 1.8s ease-in-out infinite}
+@keyframes rkBlink{50%{opacity:.3}}
+.rk-link{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:800;color:#fff;border:1px solid color-mix(in srgb,var(--a) 50%,transparent);background:linear-gradient(110deg,color-mix(in srgb,var(--a) 20%,transparent),color-mix(in srgb,var(--c) 14%,transparent));transition:.3s}
+.rk-link:hover{transform:translateY(-4px);box-shadow:0 10px 30px color-mix(in srgb,var(--a) 40%,transparent)}
+.rk-mark{position:absolute;right:30px;bottom:-24px;z-index:-1;pointer-events:none;font-size:clamp(90px,14vw,190px);font-weight:900;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--a) 22%,transparent);opacity:.55}
+
+/* ==========================================================
+   RANK I: CEO (gold sovereign, the most elaborate)
+   ========================================================== */
+.rk-card--ceo{
+  --bw:3px;--spd:6s;
+  display:grid;grid-template-columns:360px 1fr;align-items:center;gap:60px;padding:68px 64px;border-radius:46px;
+  background:
+    radial-gradient(700px circle at var(--mx) var(--my),rgba(255,215,130,.2),transparent 55%),
+    radial-gradient(520px circle at 100% 100%,rgba(0,229,255,.13),transparent 60%),
+    radial-gradient(400px circle at 0% 0%,rgba(255,215,130,.1),transparent 60%),
+    linear-gradient(145deg,#15213f,#060c1f 60%,#020617);
+  box-shadow:0 50px 120px rgba(0,0,0,.6),0 0 90px rgba(255,215,130,.14),inset 0 1px 0 rgba(255,255,255,.12);
+}
+/* twinkling gold sparkles */
+.rk-card--ceo::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(2px 2px at 12% 22%,#ffe9a8,transparent),radial-gradient(2px 2px at 30% 78%,#fff,transparent),
+    radial-gradient(3px 3px at 52% 14%,#ffd782,transparent),radial-gradient(2px 2px at 71% 62%,#fff,transparent),
+    radial-gradient(3px 3px at 88% 26%,#ffe9a8,transparent),radial-gradient(2px 2px at 94% 84%,#ffd782,transparent),
+    radial-gradient(2px 2px at 6% 70%,#fff,transparent),radial-gradient(2px 2px at 44% 50%,#ffe9a8,transparent);
+  animation:rkTwinkle 3.5s ease-in-out infinite alternate;
+}
+@keyframes rkTwinkle{from{opacity:.35}to{opacity:1}}
+.rk-card--ceo .rk-portrait::before{                 /* sun rays (static, breathing) */
+  content:"";position:absolute;inset:-70px;z-index:-1;border-radius:50%;pointer-events:none;
+  background:repeating-conic-gradient(rgba(255,215,130,.2) 0 5deg,transparent 5deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 28%,transparent 70%);mask:radial-gradient(circle,#000 28%,transparent 70%);
+  animation:rkRays 5s ease-in-out infinite;
+}
+@keyframes rkRays{50%{opacity:.4;transform:scale(1.08)}}
+.rk-card--ceo .rk-photo{width:min(310px,100%);aspect-ratio:4/5;margin:auto;border-radius:999px 999px 38px 38px;padding:8px;box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 70px rgba(255,215,130,.4)}
+.rk-card--ceo .rk-photo img{border-radius:999px 999px 31px 31px}
+.rk-card--ceo .rk-photo::before{border-radius:999px 999px 31px 31px}
+.rk-card--ceo .rk-rankchip{font-size:12px;padding:10px 26px;bottom:-18px}
+.rk-card--ceo .rk-name{font-size:clamp(2.2rem,5vw,4.2rem)}
+.rk-card--ceo .rk-title{font-size:14px;padding:12px 22px}
+.rk-card--ceo .rk-bio{max-width:580px;font-size:1.08rem}
+
+/* ==========================================================
+   RANK II: CO-FOUNDER EXECUTIVE (royal neon, mirrored)
+   ========================================================== */
+.rk-card--exec{
+  --bw:2.5px;--spd:7s;
+  display:grid;grid-template-columns:1fr 330px;align-items:center;gap:54px;padding:58px 60px;border-radius:40px;
+  background:
+    radial-gradient(640px circle at var(--mx) var(--my),rgba(168,85,247,.2),transparent 55%),
+    radial-gradient(480px circle at 0% 100%,rgba(255,54,199,.12),transparent 60%),
+    radial-gradient(420px circle at 100% 0%,rgba(0,245,255,.1),transparent 60%),
+    linear-gradient(145deg,#140d33,#080b20 60%,#04040f);
+  box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 60px rgba(168,85,247,.14),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.rk-card--exec .rk-portrait{order:2}
+.rk-card--exec .rk-mark{right:auto;left:30px}
+.rk-card--exec .rk-photo{width:min(300px,100%);aspect-ratio:4/5;margin:auto;border-radius:44px;background:linear-gradient(160deg,var(--a),transparent 30%,transparent 55%,var(--c) 85%,var(--b))}
+.rk-card--exec .rk-photo img{border-radius:38px}
+.rk-card--exec .rk-photo::before{border-radius:38px}
+.rk-card--exec .rk-portrait::after{                 /* neon floor glow */
+  content:"";position:absolute;left:8%;right:8%;bottom:-38px;height:28px;z-index:-1;filter:blur(10px);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 65%,transparent),transparent);
+}
+.rk-card--exec .rk-name{font-size:clamp(2rem,4.4vw,3.5rem)}
+.rk-card--exec .rk-bio{max-width:560px;font-size:1.03rem}
+
+/* ==========================================================
+   RANK III: DIRECTORS (HUD tech cards)
+   ========================================================== */
+.rk-card--director{
+  --bw:1.5px;--spd:9s;
+  display:flex;flex-direction:column;align-items:center;text-align:center;padding:46px 34px 34px;border-radius:32px;
+}
+.rk-card--director::after{                          /* HUD grid + scanlines */
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(color-mix(in srgb,var(--a) 6%,transparent) 1px,transparent 1px) 0 0/36px 36px,
+    linear-gradient(90deg,color-mix(in srgb,var(--b) 5%,transparent) 1px,transparent 1px) 0 0/36px 36px,
+    repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 4px);
+  -webkit-mask:radial-gradient(ellipse at center,#000 30%,transparent 85%);mask:radial-gradient(ellipse at center,#000 30%,transparent 85%);
+}
+.rk-card--director .rk-portrait{margin-bottom:30px}
+.rk-card--director .rk-photo{width:190px;aspect-ratio:1;border-radius:34px}
+.rk-card--director .rk-photo img{border-radius:29px}
+.rk-card--director .rk-photo::before{border-radius:29px}
+.rk-card--director .rk-name{font-size:clamp(1.6rem,3vw,2.1rem)}
+.rk-card--director .rk-bio{max-width:400px;font-size:.96rem}
+.rk-card--director .rk-tags,.rk-card--director .rk-foot{justify-content:center}
+.rk-card--director .rk-foot{width:100%}
+
+/* ==========================================================
+   RANK IV: OFFICERS & CORE TEAM (clean glass)
+   ========================================================== */
+.rk-card--officer{
+  --bw:1px;--spd:12s;
+  display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 26px 26px;border-radius:26px;
+  box-shadow:0 20px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.rk-card--officer .rk-portrait{margin-bottom:22px}
+.rk-card--officer .rk-photo{width:140px;aspect-ratio:1;border-radius:50%;padding:5px}
+.rk-card--officer .rk-photo img{border-radius:50%}
+.rk-card--officer .rk-photo::before{display:none}
+.rk-card--officer .rk-name{font-size:1.4rem}
+.rk-card--officer .rk-title{padding:7px 14px;font-size:10.5px;letter-spacing:.1em;border-radius:999px;margin-bottom:14px}
+.rk-card--officer .rk-bio{font-size:.9rem;line-height:1.8}
+.rk-card--officer .rk-tags{justify-content:center;gap:7px}
+.rk-card--officer .rk-tags li{padding:6px 10px;font-size:9.5px}
+.rk-card--officer .rk-foot{width:100%;justify-content:center;margin-top:auto}
+.rk-card--officer .rk-content{display:flex;flex-direction:column;flex:1;width:100%}
+.rk-card--officer:hover{transform:translateY(-8px)}
+
+/* ---------- entrance reveal ---------- */
+.js-rank .rk-card,.js-rank .tier-head{opacity:0;transform:translateY(46px) scale(.97);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.js-rank .rk-card.in,.js-rank .tier-head.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+  .tier-3 .tier-grid{grid-template-columns:1fr}
+  .tier-4 .tier-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  .rk-card--ceo,.rk-card--exec{grid-template-columns:1fr;gap:56px;padding:48px 24px 36px;text-align:center;border-radius:32px}
+  .rk-card--exec .rk-portrait{order:0}
+  .rk-card--ceo .rk-photo,.rk-card--exec .rk-photo{width:min(250px,70%)}
+  .rk-rule{margin:24px auto 20px}.rk-bio{margin-inline:auto}
+  .rk-tags,.rk-foot{justify-content:center}
+  .rk-mark,.rk-card--exec .rk-mark{left:50%;right:auto;transform:translateX(-50%);bottom:-10px}
+  .hierarchy::before{left:28px}
+  .tier-head::before,.tier-head::after{max-width:60px}
+}
+@media(max-width:620px){
+  .tier-4 .tier-grid{grid-template-columns:1fr}
+  .tier-name{font-size:10px;letter-spacing:.18em;white-space:normal;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .rk-card,.rk-card *,.rk-card::before,.rk-card::after{animation:none!important;transition:none!important}
+  .js-rank .rk-card,.js-rank .tier-head{opacity:1;transform:none}
+}
