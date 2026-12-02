@@ -4452,57 +4452,6 @@ display:none;
   }
 }
 
-/* ==========================================================
-   PHOTO UPGRADE: no more spinning images
-   Add at the VERY END of staff.css (after the elite + leaders CSS).
-   No HTML changes needed. Works on .elite-card and .lead-card.
-   Look: sharp "holo-portrait" frame, glowing scan line, corner
-   brackets, breathing aura, mouse parallax inside the frame.
-   ========================================================== */
-
-@keyframes scanY{0%{background-position:0 -70%}60%,100%{background-position:0 170%}}
-@keyframes auraBreath{50%{opacity:.45;transform:scale(1.07)}}
-
-/* ---------------- ELITE CARDS (Merry ... Maramawit) ---------------- */
-.elite-photo{
-  width:150px;height:186px;padding:5px;border-radius:30px;
-  background:linear-gradient(160deg,var(--a),transparent 38%,transparent 62%,var(--b));
-  animation:none;
-  box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px color-mix(in srgb,var(--a) 28%,transparent);
-  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .4s;
-}
-.elite-photo img{
-  border:0;border-radius:25px;animation:none;
-  filter:saturate(.95) contrast(1.04);
-  transform:translate(calc(var(--px,0)*-2.5px),calc(var(--py,0)*-2.5px));
-  transition:transform .2s ease-out,filter .4s;
-}
-.elite-card:hover .elite-photo{transform:translateY(-5px);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 45px color-mix(in srgb,var(--a) 45%,transparent)}
-.elite-card:hover .elite-photo img{
-  transform:scale(1.05) translate(calc(var(--px,0)*-2.5px),calc(var(--py,0)*-2.5px));
-  filter:saturate(1.2) contrast(1.06);
-}
-/* scan line */
-.elite-photo::before{
-  content:"";position:absolute;inset:5px;border-radius:25px;z-index:2;pointer-events:none;
-  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--a) 42%,transparent) 50%,transparent) 0 -70%/100% 40% no-repeat;
-  animation:scanY 4.8s ease-in-out infinite;
-}
-/* corner brackets */
-.elite-photo::after{
-  content:"";position:absolute;inset:13px;z-index:3;pointer-events:none;opacity:.9;
-  background:
-    linear-gradient(var(--a),var(--a)) 0 0/16px 2px no-repeat,linear-gradient(var(--a),var(--a)) 0 0/2px 16px no-repeat,
-    linear-gradient(var(--b),var(--b)) 100% 0/16px 2px no-repeat,linear-gradient(var(--b),var(--b)) 100% 0/2px 16px no-repeat,
-    linear-gradient(var(--b),var(--b)) 0 100%/16px 2px no-repeat,linear-gradient(var(--b),var(--b)) 0 100%/2px 16px no-repeat,
-    linear-gradient(var(--a),var(--a)) 100% 100%/16px 2px no-repeat,linear-gradient(var(--a),var(--a)) 100% 100%/2px 16px no-repeat;
-}
-/* old dashed ring becomes a soft breathing aura */
-.elite-ring{
-  inset:-18px;border:0;border-radius:44px;z-index:-1;filter:blur(14px);
-  background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 40%,transparent),transparent);
-  animation:auraBreath 4.5s ease-in-out infinite;
-}
 
 /* ---------------- LEADERS (Selah + Biruk) ---------------- */
 .lead-portrait{aspect-ratio:4/5;width:min(300px,100%)}
