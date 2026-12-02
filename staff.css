@@ -4452,362 +4452,108 @@ display:none;
   }
 }
 
-/* ==========================================
-   ELORA ELITE MEMBER CARDS
-========================================== */
-
-.elite-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
-  gap:34px;
-  margin-top:40px;
-  perspective:1400px;
-}
-
-.elite-card{
-  --mx:50%; --my:0%;
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  text-align:center;
-  padding:34px 26px 26px;
-  border-radius:28px;
-  background:
-    radial-gradient(420px circle at var(--mx) var(--my),
-      color-mix(in srgb,var(--a) 22%,transparent), transparent 55%),
-    linear-gradient(160deg,#0d1634 0%,#060c20 60%,#030614 100%);
-  border:1px solid color-mix(in srgb,var(--a) 30%,transparent);
-  box-shadow:0 22px 55px rgba(0,0,0,.45),
-             inset 0 1px 0 rgba(255,255,255,.08);
-  transform-style:preserve-3d;
-  transition:transform .25s ease, box-shadow .4s ease, border-color .4s ease;
-  will-change:transform;
-}
-
-/* animated gradient edge */
-.elite-card::before{
-  content:"";
-  position:absolute; inset:0;
-  padding:1.5px;
-  border-radius:inherit;
-  background:linear-gradient(135deg,transparent 15%,var(--a),transparent 45%,var(--b),transparent 85%);
-  background-size:260% 260%;
-  animation:eliteEdge 6s linear infinite;
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;
-          mask-composite:exclude;
-  opacity:.8;
-  pointer-events:none;
-  z-index:-1;
-}
-
-/* subtle scanline texture */
-.elite-card::after{
-  content:"";
-  position:absolute; inset:0;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px);
-  pointer-events:none;
-  z-index:-1;
-}
-
-.elite-card:hover{
-  border-color:var(--a);
-  box-shadow:0 35px 80px rgba(0,0,0,.55),
-             0 0 40px color-mix(in srgb,var(--a) 28%,transparent);
-}
-
-/* big faded index number */
-.elite-index{
-  position:absolute;
-  top:14px; right:20px;
-  font-size:3.2rem;
-  font-weight:800;
-  line-height:1;
-  color:transparent;
-  -webkit-text-stroke:1px color-mix(in srgb,var(--a) 40%,transparent);
-  opacity:.55;
-}
-
-/* photo */
-.elite-photo{
-  position:relative;
-  width:158px; height:158px;
-  margin:10px 0 24px;
-  border-radius:50%;
-  padding:5px;
-  background:conic-gradient(from 0deg,var(--a),transparent 30%,var(--b),transparent 65%,var(--a));
-  animation:eliteSpin 8s linear infinite;
-  box-shadow:0 0 35px color-mix(in srgb,var(--a) 35%,transparent);
-}
-
-.elite-photo img{
-  width:100%; height:100%;
-  object-fit:cover;
-  border-radius:50%;
-  border:4px solid #060c20;
-  background:#060c20;
-  animation:eliteSpin 8s linear infinite reverse; /* keeps photo upright */
-  transition:transform .4s ease;
-}
-
-.elite-ring{
-  position:absolute; inset:-14px;
-  border:1px dashed color-mix(in srgb,var(--a) 60%,transparent);
-  border-radius:50%;
-  animation:eliteSpin 22s linear infinite reverse;
-  pointer-events:none;
-}
-
-.elite-card:hover .elite-photo img{ transform:scale(1.06); }
-
-/* text */
-.elite-card .elite-name{
-  margin:0 0 12px;
-  font-size:1.55rem;
-  font-weight:800;
-  letter-spacing:-.03em;
-  background:linear-gradient(100deg,#fff 20%,var(--a) 60%,var(--b));
-  -webkit-background-clip:text;
-          background-clip:text;
-  color:transparent;
-}
-
-.elite-card .elite-role{
-  display:inline-block;
-  margin:0 0 16px;
-  padding:8px 16px;
-  border-radius:999px;
-  font-size:.74rem;
-  font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--a);
-  background:color-mix(in srgb,var(--a) 10%,transparent);
-  border:1px solid color-mix(in srgb,var(--a) 40%,transparent);
-}
-
-.elite-card .elite-bio{
-  margin:0;
-  max-width:340px;
-  color:#b6c3dd;
-  font-size:.92rem;
-  line-height:1.8;
-}
-
-.elite-tags{
-  display:flex; flex-wrap:wrap; justify-content:center;
-  gap:8px;
-  margin-top:20px;
-}
-
-.elite-tags span{
-  padding:7px 11px;
-  border-radius:9px;
-  font-size:.64rem;
-  font-weight:800;
-  letter-spacing:.07em;
-  color:#e6efff;
-  background:rgba(255,255,255,.04);
-  border:1px solid rgba(255,255,255,.1);
-  transition:.25s;
-}
-
-.elite-tags span:hover{
-  color:var(--a);
-  border-color:var(--a);
-  transform:translateY(-3px);
-  box-shadow:0 6px 18px color-mix(in srgb,var(--a) 25%,transparent);
-}
-
-.elite-foot{
-  display:flex; align-items:center; justify-content:center; gap:9px;
-  width:100%;
-  margin-top:24px;
-  padding-top:16px;
-  border-top:1px solid rgba(255,255,255,.08);
-  font-size:.64rem;
-  font-weight:800;
-  letter-spacing:.15em;
-  color:#8fa3c4;
-}
-
-.elite-dot{
-  width:8px; height:8px;
-  border-radius:50%;
-  background:var(--a);
-  box-shadow:0 0 12px var(--a);
-  animation:elitePulse 2s ease-in-out infinite;
-}
-
-@keyframes eliteEdge{ 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
-@keyframes eliteSpin{ to{ transform:rotate(360deg) } }
-@keyframes elitePulse{ 50%{ opacity:.35 } }
-
-@media (max-width:600px){
-  .elite-card{ padding:28px 18px 22px; border-radius:22px; }
-  .elite-photo{ width:136px; height:136px; }
-  .elite-card .elite-name{ font-size:1.35rem; }
-}
-
-@media (prefers-reduced-motion:reduce){
-  .elite-card, .elite-card *, .elite-card::before{
-    animation:none !important;
-    transition:none !important;
-  }
-}
 /* ==========================================================
-   ELORA LEADERS: flagship executive cards
-   Add at the END of staff.css. Uses only new .lead-* classes.
+   PHOTO UPGRADE: no more spinning images
+   Add at the VERY END of staff.css (after the elite + leaders CSS).
+   No HTML changes needed. Works on .elite-card and .lead-card.
+   Look: sharp "holo-portrait" frame, glowing scan line, corner
+   brackets, breathing aura, mouse parallax inside the frame.
    ========================================================== */
-@property --lang{syntax:"<angle>";inherits:false;initial-value:0deg}
 
-.leaders{display:grid;gap:44px;perspective:1600px;margin-bottom:60px}
+@keyframes scanY{0%{background-position:0 -70%}60%,100%{background-position:0 170%}}
+@keyframes auraBreath{50%{opacity:.45;transform:scale(1.07)}}
 
-.lead-card{
-  --mx:50%;--my:50%;--c:var(--b);
-  position:relative;isolation:isolate;overflow:hidden;
-  display:grid;grid-template-columns:340px 1fr;align-items:center;gap:56px;
-  padding:56px 60px;border-radius:38px;
-  background:
-    radial-gradient(640px circle at var(--mx) var(--my),color-mix(in srgb,var(--a) 17%,transparent),transparent 55%),
-    radial-gradient(500px circle at 100% 100%,color-mix(in srgb,var(--b) 12%,transparent),transparent 60%),
-    linear-gradient(145deg,#101c3c,#050b1c 60%,#020617);
-  box-shadow:0 35px 90px rgba(0,0,0,.55),0 0 50px color-mix(in srgb,var(--a) 10%,transparent),inset 0 1px 0 rgba(255,255,255,.08);
-  transform-style:preserve-3d;
-  transition:transform .25s ease,box-shadow .5s ease;
-  will-change:transform;
+/* ---------------- ELITE CARDS (Merry ... Maramawit) ---------------- */
+.elite-photo{
+  width:150px;height:186px;padding:5px;border-radius:30px;
+  background:linear-gradient(160deg,var(--a),transparent 38%,transparent 62%,var(--b));
+  animation:none;
+  box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px color-mix(in srgb,var(--a) 28%,transparent);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .4s;
 }
-.lead-rev{grid-template-columns:1fr 340px}
-.lead-rev .lead-portrait{order:2}
-
-/* rotating light border */
-.lead-card::before{
-  content:"";position:absolute;inset:0;padding:2px;border-radius:inherit;z-index:-1;pointer-events:none;
-  background:conic-gradient(from var(--lang),transparent 0 45%,var(--a) 60%,var(--b) 75%,var(--c) 88%,transparent 100%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  animation:leadSpin 7s linear infinite;
+.elite-photo img{
+  border:0;border-radius:25px;animation:none;
+  filter:saturate(.95) contrast(1.04);
+  transform:translate(calc(var(--px,0)*-2.5px),calc(var(--py,0)*-2.5px));
+  transition:transform .2s ease-out,filter .4s;
 }
-@keyframes leadSpin{to{--lang:360deg}}
-
-/* tech grid + scanlines */
-.lead-card::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:
-    linear-gradient(color-mix(in srgb,var(--a) 6%,transparent) 1px,transparent 1px) 0 0/44px 44px,
-    linear-gradient(90deg,color-mix(in srgb,var(--b) 5%,transparent) 1px,transparent 1px) 0 0/44px 44px,
-    repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 4px);
-  -webkit-mask:radial-gradient(ellipse at center,#000 30%,transparent 80%);
-          mask:radial-gradient(ellipse at center,#000 30%,transparent 80%);
+.elite-card:hover .elite-photo{transform:translateY(-5px);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 45px color-mix(in srgb,var(--a) 45%,transparent)}
+.elite-card:hover .elite-photo img{
+  transform:scale(1.05) translate(calc(var(--px,0)*-2.5px),calc(var(--py,0)*-2.5px));
+  filter:saturate(1.2) contrast(1.06);
 }
-
-.lead-card:hover{box-shadow:0 45px 110px rgba(0,0,0,.6),0 0 70px color-mix(in srgb,var(--a) 20%,transparent),inset 0 1px 0 rgba(255,255,255,.1)}
-
-/* giant outlined watermark */
-.lead-watermark{
-  position:absolute;right:30px;bottom:-26px;z-index:-1;pointer-events:none;
-  font-size:clamp(90px,14vw,190px);font-weight:900;line-height:1;letter-spacing:-.04em;
-  color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--a) 22%,transparent);opacity:.55;
+/* scan line */
+.elite-photo::before{
+  content:"";position:absolute;inset:5px;border-radius:25px;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--a) 42%,transparent) 50%,transparent) 0 -70%/100% 40% no-repeat;
+  animation:scanY 4.8s ease-in-out infinite;
 }
-.lead-rev .lead-watermark{right:auto;left:30px}
-
 /* corner brackets */
-.lead-brackets{
-  position:absolute;inset:20px;pointer-events:none;z-index:1;
+.elite-photo::after{
+  content:"";position:absolute;inset:13px;z-index:3;pointer-events:none;opacity:.9;
   background:
-    linear-gradient(var(--a),var(--a)) 0 0/26px 2px no-repeat,linear-gradient(var(--a),var(--a)) 0 0/2px 26px no-repeat,
-    linear-gradient(var(--b),var(--b)) 100% 0/26px 2px no-repeat,linear-gradient(var(--b),var(--b)) 100% 0/2px 26px no-repeat,
-    linear-gradient(var(--b),var(--b)) 0 100%/26px 2px no-repeat,linear-gradient(var(--b),var(--b)) 0 100%/2px 26px no-repeat,
-    linear-gradient(var(--a),var(--a)) 100% 100%/26px 2px no-repeat,linear-gradient(var(--a),var(--a)) 100% 100%/2px 26px no-repeat;
-  opacity:.6;transition:opacity .4s,inset .4s;
+    linear-gradient(var(--a),var(--a)) 0 0/16px 2px no-repeat,linear-gradient(var(--a),var(--a)) 0 0/2px 16px no-repeat,
+    linear-gradient(var(--b),var(--b)) 100% 0/16px 2px no-repeat,linear-gradient(var(--b),var(--b)) 100% 0/2px 16px no-repeat,
+    linear-gradient(var(--b),var(--b)) 0 100%/16px 2px no-repeat,linear-gradient(var(--b),var(--b)) 0 100%/2px 16px no-repeat,
+    linear-gradient(var(--a),var(--a)) 100% 100%/16px 2px no-repeat,linear-gradient(var(--a),var(--a)) 100% 100%/2px 16px no-repeat;
 }
-.lead-card:hover .lead-brackets{opacity:1;inset:14px}
+/* old dashed ring becomes a soft breathing aura */
+.elite-ring{
+  inset:-18px;border:0;border-radius:44px;z-index:-1;filter:blur(14px);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 40%,transparent),transparent);
+  animation:auraBreath 4.5s ease-in-out infinite;
+}
 
-/* portrait */
-.lead-portrait{position:relative;width:min(300px,100%);aspect-ratio:1;margin:auto;transform:translateZ(60px)}
+/* ---------------- LEADERS (Selah + Biruk) ---------------- */
+.lead-portrait{aspect-ratio:4/5;width:min(300px,100%)}
 .lead-frame{
-  width:100%;height:100%;padding:9px;border-radius:50%;
-  background:conic-gradient(from var(--lang),var(--a),transparent 25%,var(--b),transparent 60%,var(--c),transparent 85%,var(--a));
-  animation:leadSpin 9s linear infinite;
-  box-shadow:0 0 55px color-mix(in srgb,var(--a) 35%,transparent),0 0 110px color-mix(in srgb,var(--b) 14%,transparent);
+  position:relative;padding:6px;border-radius:38px;animation:none;
+  background:linear-gradient(160deg,var(--a),transparent 35%,transparent 65%,var(--b));
+  box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 50px color-mix(in srgb,var(--a) 30%,transparent);
 }
 .lead-frame img{
-  width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;
-  border:7px solid #050b1c;background:#050b1c;display:block;
-  transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  border:0;border-radius:32px;
+  filter:saturate(.95) contrast(1.04);
+  transform:translate(calc(var(--px,0)*-3px),calc(var(--py,0)*-3px));
+  transition:transform .2s ease-out,filter .5s;
 }
-.lead-card:hover .lead-frame img{transform:scale(1.05)}
+.lead-card:hover .lead-frame img{
+  transform:scale(1.04) translate(calc(var(--px,0)*-3px),calc(var(--py,0)*-3px));
+  filter:saturate(1.2) contrast(1.06);
+}
+.lead-frame::before{
+  content:"";position:absolute;inset:6px;border-radius:32px;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--a) 40%,transparent) 50%,transparent) 0 -70%/100% 36% no-repeat;
+  animation:scanY 5.5s ease-in-out infinite;
+}
+.lead-frame::after{
+  content:"";position:absolute;inset:18px;z-index:3;pointer-events:none;
+  background:
+    linear-gradient(var(--a),var(--a)) 0 0/22px 2px no-repeat,linear-gradient(var(--a),var(--a)) 0 0/2px 22px no-repeat,
+    linear-gradient(var(--b),var(--b)) 100% 0/22px 2px no-repeat,linear-gradient(var(--b),var(--b)) 100% 0/2px 22px no-repeat,
+    linear-gradient(var(--b),var(--b)) 0 100%/22px 2px no-repeat,linear-gradient(var(--b),var(--b)) 0 100%/2px 22px no-repeat,
+    linear-gradient(var(--a),var(--a)) 100% 100%/22px 2px no-repeat,linear-gradient(var(--a),var(--a)) 100% 100%/2px 22px no-repeat;
+}
+/* first orbit element = aura, second = offset outline frame (no rotation) */
+.lead-orbit{
+  inset:-36px;border:0;border-radius:70px;z-index:-1;filter:blur(20px);animation:auraBreath 5s ease-in-out infinite;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 36%,transparent),transparent);
+}
+.lead-orbit::after{display:none}
+.lead-orbit.o2{
+  inset:auto;top:22px;left:22px;right:-22px;bottom:-22px;border-radius:40px;filter:none;animation:none;
+  border:1px solid color-mix(in srgb,var(--b) 55%,transparent);background:none;
+}
+/* glowing pedestal under the portrait */
+.lead-portrait::after{
+  content:"";position:absolute;left:8%;right:8%;bottom:-40px;height:30px;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--a) 60%,transparent),transparent);
+  filter:blur(8px);
+}
 
-.lead-orbit{position:absolute;inset:-24px;border-radius:50%;border:1px dashed color-mix(in srgb,var(--a) 55%,transparent);animation:orbit 26s linear infinite;pointer-events:none}
-.lead-orbit::after{content:"";position:absolute;top:50%;left:-5px;width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:0 0 14px var(--a),0 0 30px var(--a)}
-.lead-orbit.o2{inset:-46px;border:1px dotted color-mix(in srgb,var(--b) 45%,transparent);animation-duration:40s;animation-direction:reverse}
-.lead-orbit.o2::after{background:var(--b);box-shadow:0 0 14px var(--b),0 0 30px var(--b);top:12%;left:auto;right:12%}
-@keyframes orbit{to{transform:rotate(360deg)}}
-
-.lead-chip{
-  position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;
-  padding:9px 20px;border-radius:999px;font-size:11px;font-weight:900;letter-spacing:.18em;color:#0b1020;
-  background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 55%,#fff));
-  box-shadow:0 8px 28px color-mix(in srgb,var(--a) 50%,transparent);
-  animation:chipFloat 4s ease-in-out infinite;
-}
-@keyframes chipFloat{50%{transform:translateX(-50%) translateY(-6px)}}
-
-/* text */
-.lead-body{position:relative;transform:translateZ(30px)}
-.lead-badge{
-  display:inline-block;padding:9px 18px;margin-bottom:22px;border-radius:999px;
-  font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--a);
-  background:color-mix(in srgb,var(--a) 10%,transparent);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);
-}
-.lead-eyebrow{margin:0 0 10px;color:var(--b);font-size:12px;font-weight:800;letter-spacing:.16em}
-.lead-name{
-  margin:0 0 16px;font-size:clamp(2rem,4.4vw,3.6rem);font-weight:900;letter-spacing:-.04em;line-height:1.05;
-  background:linear-gradient(100deg,#fff 0%,var(--a) 35%,var(--b) 65%,#fff 100%);background-size:250% auto;
-  -webkit-background-clip:text;background-clip:text;color:transparent;animation:nameShine 7s linear infinite;
-}
-@keyframes nameShine{to{background-position:250% center}}
-.lead-title{
-  display:inline-block;margin:0;padding:11px 20px;border-radius:12px;
-  font-size:13px;font-weight:900;letter-spacing:.14em;color:var(--a);
-  background:linear-gradient(100deg,color-mix(in srgb,var(--a) 14%,transparent),color-mix(in srgb,var(--b) 8%,transparent));
-  border:1px solid color-mix(in srgb,var(--a) 42%,transparent);
-}
-.lead-line{width:min(260px,70%);height:2px;margin:28px 0 22px;background:linear-gradient(90deg,var(--a),var(--b),transparent);box-shadow:0 0 14px color-mix(in srgb,var(--a) 60%,transparent)}
-.lead-bio{max-width:560px;margin:0;color:#c3cfe3;font-size:1.02rem;line-height:1.95}
-.lead-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.lead-tags span{
-  padding:9px 15px;border-radius:10px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#e6efff;
-  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);transition:.3s;
-}
-.lead-tags span:hover{color:var(--a);border-color:var(--a);transform:translateY(-4px);box-shadow:0 8px 22px color-mix(in srgb,var(--a) 28%,transparent)}
-.lead-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.09)}
-.lead-status{display:flex;align-items:center;gap:10px;color:#93a8c8;font-size:11px;font-weight:800;letter-spacing:.16em}
-.lead-status i{width:9px;height:9px;border-radius:50%;background:#22ff9a;box-shadow:0 0 12px #22ff9a;animation:leadBlink 1.8s ease-in-out infinite}
-@keyframes leadBlink{50%{opacity:.35}}
-.lead-link{
-  display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:12px;text-decoration:none;
-  font-size:13px;font-weight:800;color:#fff;border:1px solid color-mix(in srgb,var(--a) 50%,transparent);
-  background:linear-gradient(110deg,color-mix(in srgb,var(--a) 20%,transparent),color-mix(in srgb,var(--c,var(--b)) 14%,transparent));transition:.3s;
-}
-.lead-link:hover{transform:translateY(-4px);box-shadow:0 10px 30px color-mix(in srgb,var(--a) 40%,transparent)}
-
-/* entrance */
-.js-lead .lead-card{opacity:0;transform:translateY(50px) scale(.97);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
-.js-lead .lead-card.in{opacity:1;transform:none}
-
-@media(max-width:900px){
-  .lead-card,.lead-rev{grid-template-columns:1fr;gap:46px;padding:44px 24px 34px;text-align:center;border-radius:28px}
-  .lead-rev .lead-portrait{order:0}
-  .lead-portrait{width:min(240px,70%)}
-  .lead-bio{margin:auto}.lead-line{margin:24px auto 20px}
-  .lead-tags,.lead-foot{justify-content:center}
-  .lead-watermark,.lead-rev .lead-watermark{left:50%;right:auto;transform:translateX(-50%);bottom:-10px}
+@media(max-width:600px){
+  .elite-photo{width:136px;height:170px}
 }
 @media(prefers-reduced-motion:reduce){
-  .lead-card,.lead-card *,.lead-card::before{animation:none!important;transition:none!important}
-  .js-lead .lead-card{opacity:1;transform:none}
+  .elite-photo::before,.lead-frame::before,.elite-ring,.lead-orbit{animation:none!important}
 }
