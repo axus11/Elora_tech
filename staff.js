@@ -379,6 +379,8 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("page-loaded");
 
 });
+
+
 /* ELORA LEADERS: 3D tilt, cursor spotlight, entrance reveal */
 document.documentElement.classList.add('js-lead');
 const leadIO = new IntersectionObserver(es => es.forEach(e => {
