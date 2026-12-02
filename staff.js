@@ -400,3 +400,13 @@ document.querySelectorAll('.lead-card').forEach(card => {
     card.style.setProperty('--mx', '50%'); card.style.setProperty('--my', '50%');
   });
 });
+/* Mouse parallax inside the photo frames (add next to leaders.js) */
+document.querySelectorAll('.elite-card,.lead-card').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5) * 2);
+    c.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5) * 2);
+  });
+  c.addEventListener('pointerleave', () => { c.style.setProperty('--px', 0); c.style.setProperty('--py', 0); });
+});
