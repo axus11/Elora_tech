@@ -379,3 +379,24 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("page-loaded");
 
 });
+/* ELORA LEADERS: 3D tilt, cursor spotlight, entrance reveal */
+document.documentElement.classList.add('js-lead');
+const leadIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); leadIO.unobserve(e.target); }
+}), { threshold: .15 });
+
+document.querySelectorAll('.lead-card').forEach(card => {
+  leadIO.observe(card);
+  card.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || !card.classList.contains('in')) return;
+    const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    card.style.setProperty('--mx', x + 'px');
+    card.style.setProperty('--my', y + 'px');
+    card.style.transform = `translateY(-8px) rotateX(${((y / r.height) - .5) * -5}deg) rotateY(${((x / r.width) - .5) * 5}deg)`;
+    card.style.transition = 'transform .12s ease-out, box-shadow .5s';
+  });
+  card.addEventListener('pointerleave', () => {
+    card.style.transform = ''; card.style.transition = '';
+    card.style.setProperty('--mx', '50%'); card.style.setProperty('--my', '50%');
+  });
+});
